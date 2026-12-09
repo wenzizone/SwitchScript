@@ -471,7 +471,6 @@
   "required_files": [
     "payload.bin",
     "boot.ini",
-    "boot.dat",
     "exosphere.ini",
     "hbmenu.nro",
     "atmosphere/package3",
@@ -483,7 +482,6 @@
     "bootloader/hekate_ipl.ini",
     "bootloader/sys/nyx.bin",
     "bootloader/payloads/fusee.bin",
-    "warmboot_mariko/wb_16.bin",
     "atmosphere/contents/420000000007E51A/exefs.nsp",
     "switch/.overlays/ovlmenu.ovl",
     "config/ultrahand/config.ini",

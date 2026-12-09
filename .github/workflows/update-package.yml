@@ -20,16 +20,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/check_updates.py
-      - name: Restore local overlay assets
-        if: steps.updates.outputs.updated == 'true'
-        env:
-          OVERLAY_PART_1: ${{ secrets.OVERLAY_PART_1 }}
-          OVERLAY_PART_2: ${{ secrets.OVERLAY_PART_2 }}
-        run: |
-          set -euo pipefail
-          test -n "$OVERLAY_PART_1" && test -n "$OVERLAY_PART_2" || { echo 'Missing overlay secrets' >&2; exit 1; }
-          printf '%s%s' "$OVERLAY_PART_1" "$OVERLAY_PART_2" | base64 -d > /tmp/overlay.tar.gz
-          tar -xzf /tmp/overlay.tar.gz
       - name: Build and verify
         if: steps.updates.outputs.updated == 'true'
         run: |

@@ -73,9 +73,8 @@ JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时�
 - [ ] **EdiZon**:原包 `EdiZon.ovl` / `ovlEdiZon.ovl` 与官方 release 大小都对不上,来源待确认;现装的是 proferabg/EdiZon-Overlay。
 - [ ] **sys-clk**:已更新至官方 2.0.2;原包是 2025-11 的构建,需实机验证兼容性。
 - [ ] **Atmosphere 版本与你主机当前固件的兼容性**:未核对 release notes。
-- [ ] `boot.dat`、`warmboot_mariko/wb_16.bin`:原样从原包带来,用途为特定芯片/引导方式(SX 类、Mariko 热启动),确认你是否需要。
 - [ ] **wiliwili、EdiZon 应用、NXThemesInstaller、linkalho、tencent-switcher-gui**:已加入,均未在真机验证。其中 EdiZon 用的是 tomvita 原版 3.8.37a(为兼容大气层 1.10+ 重新编译,但界面基本是英文);linkalho 原仓库 404,改用 impeeza 的仓库;tencent-switcher-gui 仅国行(腾讯版)主机有用。
-- [ ] **hwfly_toolbox.bin**:参考包里有,新包没带——只有 Hwfly 芯片用得上,待你确认芯片型号。`boot.dat`/`boot.ini` 同理,仅 SX 类芯片需要。
+- [ ] **hwfly_toolbox.bin**:参考包里有,新包没带——只有 Hwfly 芯片用得上,待你确认芯片型号。`boot.dat` 和 `warmboot_mariko/wb_16.bin` 也不包含在包中;特定启动方式可能需要自行准备。
 - [ ] **以上全部未在真机上验证**——构建通过只说明文件齐全。
 
 ## 系统模块开机自启
@@ -100,6 +99,6 @@ CFW 内点"重启"会运行 `atmosphere/reboot_payload.bin`。本包已把它设
 
 工作流 `.github/workflows/update-package.yml` 每周一北京时间 09:00 检查各启用组件的上游正式版，也可在 Actions 页面手动运行。没有更新时不会构建或发布；有更新时会先构建、验证、更新锁文件并生成来源清单，然后推送版本变更并发布 Release，正文列出各组件的旧版本和新版本。自动发布只保留最新 10 个 `package-` 开头的 Release，不删除其他 Release。
 
-构建需要仓库 Actions secrets `OVERLAY_PART_1` 和 `OVERLAY_PART_2`，它们合起来是本地未提交的 `boot.dat` 和 `warmboot_mariko/wb_16.bin` 的 base64 编码压缩包。密钥只供工作流构建使用；发布的整合包会包含这些素材。图标 BMP 文件保存在仓库中。不要在不受信任的工作流中输出密钥。构建仅验证结构与文件完整性，不代表新版组件已通过实机或固件兼容性测试。
+图标 BMP 文件保存在仓库中，无需额外的素材密钥。构建仅验证结构与文件完整性，不代表新版组件已通过实机或固件兼容性测试。
 
 上游返回错误、仓库迁移、版本回退、文件校验失败或 Fizeau 压缩包结构异常时，工作流会失败并停止发布，需人工检查；Fizeau 更新时会自动识别压缩包外层目录。GitHub 定时任务可能有延迟，长期无活动的仓库可能暂停定时运行。自动提交和发布需要仓库允许 GitHub Actions 对 contents 写入。

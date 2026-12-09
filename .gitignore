@@ -1,0 +1,9 @@
+cache/
+build/
+dist/
+.DS_Store
+
+# Local binary assets are not published
+*.bin
+*.dat
+*.bmp

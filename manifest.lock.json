@@ -1,0 +1,260 @@
+{
+  "atmosphere": {
+    "repo": "Atmosphere-NX/Atmosphere",
+    "tag": "1.12.2",
+    "asset": "atmosphere-1.12.2-master-4e3f37038+hbl-2.4.5+hbmenu-3.6.1.zip",
+    "sha256": "57d0019ff430af4b712899ff58fd341da8d9ed38159c51ade8e29fd42ecb2dda"
+  },
+  "hekate": {
+    "repo": "easyworld/hekate",
+    "tag": "v6.5.5",
+    "asset": "hekate_ctcaer_6.5.5_Nyx_1.9.5_sc.zip",
+    "sha256": "2d063a75d002422630e0c94a7a625fe188cff22bfcc76ad6be1ed79b7651463d"
+  },
+  "ultrahand": {
+    "repo": "ppkantorski/Ultrahand-Overlay",
+    "tag": "v2.5.4",
+    "asset": "sdout.zip",
+    "sha256": "1e0ed6d7112f6283578220f3d3378fe27b1cd14910b28256f03fe232b284c944"
+  },
+  "sys-clk": {
+    "repo": "retronx-team/sys-clk",
+    "tag": "2.0.1",
+    "asset": "sys-clk-2.0.1-21fix.zip",
+    "sha256": "2099d960644afb07564b803d5b06bd37554cb186d5bac8868da96307148a5cd7"
+  },
+  "sys-patch": {
+    "repo": "impeeza/sys-patch",
+    "tag": "v1.6.3.0",
+    "asset": "sys-patch-v1.6.3.0.zip",
+    "sha256": "089ecb8c951fbfdf892123e229dda7a3412633faddcab7a5f67b261bee945b81"
+  },
+  "saltynx": {
+    "repo": "masagrator/SaltyNX",
+    "tag": "2.1.4",
+    "asset": "SaltyNX.zip",
+    "sha256": "b96072fc1266febce624db66dce00079106d22ebdcb9bd9876724a5a5edb22aa"
+  },
+  "fpslocker": {
+    "repo": "masagrator/FPSLocker",
+    "tag": "3.5.1",
+    "asset": "FPSLocker.ovl",
+    "sha256": "8938c08a8b3d9cf7f65ecf7660aad418a487ccafa0489c48907f804e1517f672"
+  },
+  "status-monitor": {
+    "repo": "ppkantorski/Status-Monitor-Overlay",
+    "tag": "v1.4.1+r5",
+    "asset": "Status-Monitor-Overlay.ovl",
+    "sha256": "657f8dc29f7fec19f294a5984b1299992e2b68dd1aeaa378e9dd1fd875cede61"
+  },
+  "ovl-sysmodules": {
+    "repo": "ppkantorski/ovl-sysmodules",
+    "tag": "v1.5.3",
+    "asset": "ovlSysmodules.ovl",
+    "sha256": "261a83c56ba48161fa584d1c722ea5b9e2fe7bfd064e2cf751d75d1b5680dde0"
+  },
+  "edizon-overlay": {
+    "repo": "proferabg/EdiZon-Overlay",
+    "tag": "v1.0.15",
+    "asset": "ovlEdiZon.ovl",
+    "sha256": "25cc90bf041b35f244863b556b9ac20511568b526c85ebc1966f7eddb57ce709"
+  },
+  "awoo-installer": {
+    "repo": "Huntereb/Awoo-Installer",
+    "tag": "1.3.6",
+    "asset": "Awoo-Installer.zip",
+    "sha256": "b40c139d1a7eb30bdd2c8b6fe1884f2691dc51a7b73c7c1cbe594bf898f583a3"
+  },
+  "dbi": {
+    "repo": "rashevskyv/DBIPatcher",
+    "tag": "921",
+    "asset": "DBI.nro",
+    "sha256": "816db30d9ccc88e3a1cdc6e294ae71ba92b101628437ecddc94d9168fb1aa319"
+  },
+  "jksv": {
+    "repo": "J-D-K/JKSV",
+    "tag": "12/02/2025",
+    "asset": "JKSV.nro",
+    "sha256": "a2b7f6372a4b81f3c3194aa6f96f2824bdea853b9a8ebf8c4a008d0d865a0cbf"
+  },
+  "tegraexplorer": {
+    "repo": "suchmememanyskill/TegraExplorer",
+    "tag": "4.2.0",
+    "asset": "TegraExplorer.bin",
+    "sha256": "d41481cfee1f719c68e95fd2bd9a49360e4111721763faae986ec79878fce0ca"
+  },
+  "commonproblemresolver": {
+    "repo": "zdm65477730/CommonProblemResolver",
+    "tag": "0.3.4",
+    "asset": "CommonProblemResolver.bin",
+    "sha256": "43d110d7d8b31c5f29aff3c21df278669a1b72a68df6fec920899d05ef81ef48"
+  },
+  "dbi-translation-zhcn": {
+    "repo": "rashevskyv/DBIPatcher",
+    "tag": "921",
+    "asset": "translation_zhcn.bin",
+    "sha256": "c16c2096c0bc5561992387a9c40aa96d7a15a7adc4db2b90d95974905ac26c2b"
+  },
+  "lockpick-rcm-pro": {
+    "repo": "sthetix/Lockpick_RCM_Pro",
+    "tag": "2.2.0",
+    "asset": "Lockpick_RCM_Pro-2.2.0.zip",
+    "sha256": "41011c1d018ca359dca6bd52b460cf5e52fb38d574b028958b876967cb13f577"
+  },
+  "sphaira": {
+    "repo": "NaGaa95/sphaira",
+    "tag": "1.0.9",
+    "asset": "sphaira.zip",
+    "sha256": "65455e72389d549e35310fc1f804fb4db9d508f0ee841dc5111173b6505892ec"
+  },
+  "missioncontrol": {
+    "repo": "ndeadly/MissionControl",
+    "tag": "v0.16.1",
+    "asset": "MissionControl-0.16.1-master-47e5d82e.zip",
+    "sha256": "d62f955f3c4545167b24ea7b6f446a06cd7cd03d5470bf279acf41e7d6ec8379"
+  },
+  "nx-activity-log": {
+    "repo": "zdm65477730/NX-Activity-Log",
+    "tag": "v1.6.0",
+    "asset": "NX-Activity-Log.nro",
+    "sha256": "c04a84744535fc483222593771a8781cef564314a1766e754821b0c69919eea4"
+  },
+  "emuiibo": {
+    "repo": "XorTroll/emuiibo",
+    "tag": "1.1.3",
+    "asset": "emuiibo.zip",
+    "sha256": "0153a9a53cbfc2c59f7ed19a2bdf04a637f1def21e6243fab2b4a6c88209e0de"
+  },
+  "ldn-mitm": {
+    "repo": "DefenderOfHyrule/ldn_mitm",
+    "tag": "v1.22.2",
+    "asset": "ldn_mitm.zip",
+    "sha256": "a216feecab5182bf4ecd6f575dc82c8fb780231da3a3c0b48b6063e4a2e5d45e"
+  },
+  "sysdvr": {
+    "repo": "exelix11/SysDVR",
+    "tag": "v6.3",
+    "asset": "SysDVR.zip",
+    "sha256": "d86b0d5c88b8882d52d477b6a0892bb406b5999d0bb61e2888ec5beb2428db6f"
+  },
+  "reversenx-rt": {
+    "repo": "masagrator/ReverseNX-RT",
+    "tag": "2.2.1",
+    "asset": "ReverseNX-RT-ovl.ovl",
+    "sha256": "13a77b5ce56df8946cd7d543df51d87b5b3a40f19e484bc02bf4a1184d642a85"
+  },
+  "wiliwili": {
+    "repo": "xfangfang/wiliwili",
+    "tag": "v1.6.0",
+    "asset": "wiliwili-NintendoSwitch.zip",
+    "sha256": "70e5165e3d2224641aed330c8a3a0094203d0e3551aca34e09b27b072827b087"
+  },
+  "edizon-app": {
+    "repo": "tomvita/EdiZon-SE",
+    "tag": "3.8.37a",
+    "asset": "edizon.zip",
+    "sha256": "6558c51561f685c53c7673a618465d1aa17df33b77eeabf819ab8d2cf10cbced"
+  },
+  "nxthemes-installer": {
+    "repo": "exelix11/SwitchThemeInjector",
+    "tag": "nxt-3.0.2",
+    "asset": "NXThemesInstaller.nro",
+    "sha256": "36ac0fac5477e08a176b2f155b8b3c170c1291004d943541348599bae8cf97a1"
+  },
+  "linkalho": {
+    "repo": "impeeza/linkalho",
+    "tag": "v2.0.2",
+    "asset": "linkalho-v2.0.2.zip",
+    "sha256": "79463930b9973c1bf3bb23ef22a2dc5d0fa55daf940b1964dcae67839c749bfa"
+  },
+  "tencent-switcher-gui": {
+    "repo": "CaiMiao/Tencent-switcher-GUI",
+    "tag": "0.1.1",
+    "asset": "tencent-switcher-gui.nro",
+    "sha256": "c3b8a02d3d523a9b07b75873d7f7a9988c55fca0768e2a91d3cc4ac737d1b5ce"
+  },
+  "nsp-forwarder": {
+    "repo": "TooTallNate/switch-nsp-forwarder",
+    "tag": "0.0.8",
+    "asset": "nsp-forwarder.nro",
+    "sha256": "c668d6cf665ec8f38faf6288d7767df2ca3796bb0502ac25a5ae20eeecd4bdb5"
+  },
+  "fizeau": {
+    "repo": "averne/Fizeau",
+    "tag": "v2.8.3",
+    "asset": "Fizeau-2.8.3-5bf3f0d.zip",
+    "sha256": "65145e8d6137a9921edf4d79b0bc3a4f6dda9069ff8794642e00377e33fc9652"
+  },
+  "fusee": {
+    "repo": "Atmosphere-NX/Atmosphere",
+    "tag": "1.12.2",
+    "asset": "fusee.bin",
+    "sha256": "e8b8d926d5b9d68719a60c2ed40de7c0d9564417b366bdabe9975c2af9956d65"
+  },
+  "nextendo": {
+    "repo": "NextendoNetwork/Prelude-Nextendo",
+    "tag": "v5.0.2",
+    "asset": "nextendo.nro",
+    "sha256": "1403200c36529ca4ef67fe2393dfaf00eb6da9872a2e24b4011c161c56ce5a9f"
+  },
+  "hb-appstore": {
+    "repo": "fortheusers/hb-appstore",
+    "tag": "v2.3.2",
+    "asset": "switch-extracttosd.zip",
+    "sha256": "cce5b9447fa2b28bb67904cc6477d5fa21adce814b0d2e74558ea64fb3f53f7f"
+  },
+  "switch-90dns-tester": {
+    "repo": "meganukebmp/Switch_90DNS_tester",
+    "tag": "v1.1.0",
+    "asset": "Switch_90DNS_tester.nro",
+    "sha256": "0ce5c67e93983f14161148b8796726ebf6b4f86ffb77b49b842fe017c7e5fd14"
+  },
+  "simplemoddownloader": {
+    "repo": "PoloNX/SimpleModDownloader",
+    "tag": "2.3.0",
+    "asset": "SimpleModDownloader.nro",
+    "sha256": "d43076f965245b7f657bf424704485dd68597127aafa4e0c4e07f1b5982bc199"
+  },
+  "moonlight": {
+    "repo": "XITRIX/Moonlight-Switch",
+    "tag": "v1.5.0",
+    "asset": "Moonlight-Switch.nro",
+    "sha256": "594167a17b587d3bf828ea3477afbe71c114b4ef5d25940ea4ca831788d0af69"
+  },
+  "switchfin": {
+    "repo": "dragonflylee/switchfin",
+    "tag": "0.9.5",
+    "asset": "Switchfin.nro",
+    "sha256": "bcfc7dadd6bf3609062ddba88b6e1faf3e5a45756488fd66e0080239cbc8073e"
+  },
+  "quickntp": {
+    "repo": "zdm65477730/QuickNTP",
+    "tag": "1.6.0",
+    "asset": "QuickNTP.zip",
+    "sha256": "1ae65b3e2889f3472d3a65c69ce8ec9e7d7f5a6fde753b75748fb144a7f84649"
+  },
+  "simplemodmanager": {
+    "repo": "nadrino/SimpleModManager",
+    "tag": "2.1.4",
+    "asset": "SimpleModManager.nro",
+    "sha256": "50031babc9fa28da497f2f18751fc0ae6abe1a17db5ae722bff47fda53c13349"
+  },
+  "switch-time": {
+    "repo": "3096/switch-time",
+    "tag": "0.1.6",
+    "asset": "switch-time.nro",
+    "sha256": "e8f19340411af6d2b6808d0ce534b346599b785132490e9f09a5f7e6eeb0a742"
+  },
+  "safe-reboot-shutdown": {
+    "repo": "dezem/Safe_Reboot_Shutdown",
+    "tag": "1.2",
+    "asset": "Safe_Reboot_Shutdown.zip",
+    "sha256": "30ad2116b6882bc77fc2a7fb500e5481c1eb178d4b5aee04d98d603b6f3f6a65"
+  },
+  "sys-con": {
+    "repo": "o0Zz/sys-con",
+    "tag": "2.1.0",
+    "asset": "sys-con-2.1.0.zip",
+    "sha256": "5619f440c99799cd922ce1ee58abd0e0128b214833dde3be8f740c5d7d60feb9"
+  }
+}

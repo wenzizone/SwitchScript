@@ -1,0 +1,498 @@
+{
+  "name": "ams-pack",
+  "components": [
+    {
+      "id": "atmosphere",
+      "repo": "Atmosphere-NX/Atmosphere",
+      "tag": "1.12.2",
+      "asset": "^atmosphere-.*\\.zip$",
+      "type": "zip",
+      "note": "CFW 核心;zip 自带 hbl、hbmenu、daybreak、haze、reboot_to_payload",
+      "purpose": "大气层本体(CFW 核心):让主机能运行自制软件、使用金手指等。zip 里还带 hbmenu(自制软件菜单)、daybreak(固件升级工具)、haze(USB 传文件)、reboot_to_payload。"
+    },
+    {
+      "id": "fusee",
+      "repo": "Atmosphere-NX/Atmosphere",
+      "tag": "1.12.2",
+      "asset": "^fusee\\.bin$",
+      "type": "file",
+      "dest": "bootloader/payloads/fusee.bin",
+      "purpose": "大气层自带的直接启动器(payload)。hekate 出问题时的备用入口:在 hekate 的 Payloads 菜单里启动它,不经 hekate 直接进 CFW(SysNAND)。",
+      "note": "版本必须和 atmosphere 组件的 tag 保持一致,升级大气层时两处一起改。"
+    },
+    {
+      "id": "hekate",
+      "repo": "easyworld/hekate",
+      "tag": "v6.5.5",
+      "asset": "^hekate_ctcaer_[0-9.]+_Nyx_[0-9.]+_sc\\.zip$",
+      "type": "zip",
+      "post": [
+        {
+          "move": "hekate_ctcaer_*.bin",
+          "to": "payload.bin"
+        },
+        {
+          "copy": "payload.bin",
+          "to": "atmosphere/reboot_payload.bin"
+        }
+      ],
+      "note": "简体中文版 hekate/Nyx(easyworld 的分支,和 SwitchScript 同源)。对比官方 v6.5.5:payload、res.pak、emummc.kipm 逐字节相同,只有 bootloader/sys/nyx.bin 不同(带中文字库,约 1.4MB)。第三方构建,未审计;升级时 tag 与官方保持同号。zip 里的 hekate_ctcaer_x.bin 要改名为根目录 payload.bin,并复制成 atmosphere/reboot_payload.bin 使 CFW 内重启回到 hekate。",
+      "purpose": "引导器和启动菜单(简体中文版 Nyx 图形界面):选择 CFW(SysNAND)/CFW(EmuNAND)/原版系统,也能备份与还原 NAND、创建 EmuNAND、把 SD 卡变成 U 盘。根目录的 payload.bin 就是它,改装芯片开机时读的也是它。"
+    },
+    {
+      "id": "ultrahand",
+      "repo": "ppkantorski/Ultrahand-Overlay",
+      "tag": "v2.5.4",
+      "asset": "^sdout\\.zip$",
+      "type": "zip",
+      "note": "浮窗菜单 + ovlloader(7E51A/7E51B)+ 语言/主题/音效,一个包全带,所以不再单独装 nx-ovlloader",
+      "purpose": "浮窗菜单,在游戏或系统界面里按 L+R+↓ 呼出(默认 L+↓ 已改掉,避免误触或与游戏按键冲突),集中调用各个 overlay。自带加载 overlay 的系统模块(ovlloader)以及语言、主题、音效。"
+    },
+    {
+      "id": "sys-clk",
+      "repo": "retronx-team/sys-clk",
+      "tag": "2.0.1",
+      "asset": "^sys-clk-.*\\.zip$",
+      "type": "zip",
+      "exclude": [
+        "README.md"
+      ],
+      "note": "官方 2.0.1 是 2024-10 的版本,你原包里的是 2025-11 构建(来源未知),23.0.1 上请实机验证。zip 里自带的 switch/sys-clk-manager.nro(sys-clk 的图形配置程序)现已保留。",
+      "purpose": "CPU/GPU/内存的超频与降频,可以按游戏分别设置。包含系统模块和一个 overlay。"
+    },
+    {
+      "id": "sys-patch",
+      "repo": "impeeza/sys-patch",
+      "tag": "v1.6.3.0",
+      "asset": "^sys-patch-.*\\.zip$",
+      "type": "zip",
+      "note": "运行时打补丁,取代 es/nim/nfim/fs/loader 的 ips 文件补丁",
+      "purpose": "运行时补丁(系统模块):在内存里给系统打补丁,绕过签名校验等限制,使安装游戏、运行自制软件时系统不拦截。取代原包里的 es/nim/nfim/fs/loader 的 ips 补丁文件。"
+    },
+    {
+      "id": "saltynx",
+      "repo": "masagrator/SaltyNX",
+      "tag": "2.1.4",
+      "asset": "^SaltyNX\\.zip$",
+      "type": "zip",
+      "note": "FPSLocker 的依赖",
+      "purpose": "系统模块,能把插件注入到游戏进程里。FPSLocker 依赖它。",
+      "post": [
+        {
+          "rm": "atmosphere/contents/0000000000534C56/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "fpslocker",
+      "repo": "masagrator/FPSLocker",
+      "tag": "3.5.1",
+      "asset": "^FPSLocker\\.ovl$",
+      "type": "file",
+      "dest": "switch/.overlays/FPSLocker.ovl",
+      "purpose": "帧率锁定/调整的 overlay,可以给支持的游戏设置帧率上限或改善帧率表现。依赖 SaltyNX。"
+    },
+    {
+      "id": "status-monitor",
+      "repo": "ppkantorski/Status-Monitor-Overlay",
+      "tag": "v1.4.1+r5",
+      "asset": "^Status-Monitor-Overlay\\.ovl$",
+      "type": "file",
+      "dest": "switch/.overlays/StatusMonitor.ovl",
+      "purpose": "状态监控 overlay,在游戏里显示 CPU/GPU/内存占用、温度、电池、帧率等信息。"
+    },
+    {
+      "id": "ovl-sysmodules",
+      "repo": "ppkantorski/ovl-sysmodules",
+      "tag": "v1.5.3",
+      "asset": "^ovlSysmodules\\.ovl$",
+      "type": "file",
+      "dest": "switch/.overlays/ovl-sysmodules.ovl",
+      "purpose": "overlay:开关系统模块(比如 sys-clk),还能控制关机、WiFi 等,方便不重启就启停模块。"
+    },
+    {
+      "id": "edizon-overlay",
+      "repo": "proferabg/EdiZon-Overlay",
+      "tag": "v1.0.15",
+      "asset": "^ovlEdiZon\\.ovl$",
+      "type": "file",
+      "dest": "switch/.overlays/ovlEdiZon.ovl",
+      "note": "金手指 overlay。你原包里 EdiZon.ovl 与 ovlEdiZon.ovl 并存且大小都和官方不同,来源待确认,先只装这一个",
+      "purpose": "金手指(作弊码)overlay,在游戏中开关金手指。注意:原包里对应的是哪个 EdiZon 文件还没确认。"
+    },
+    {
+      "id": "awoo-installer",
+      "repo": "Huntereb/Awoo-Installer",
+      "tag": "1.3.6",
+      "asset": "^Awoo-Installer\\.zip$",
+      "type": "zip",
+      "purpose": "游戏安装工具,可以把 NSP/NSZ/XCI/XCZ 安装到主机,来源可以是 SD 卡、USB 或网络。"
+    },
+    {
+      "id": "dbi",
+      "repo": "rashevskyv/DBIPatcher",
+      "tag": "921",
+      "asset": "^DBI\\.nro$",
+      "type": "file",
+      "dest": "switch/DBI/DBI.nro",
+      "purpose": "多功能管理工具:安装游戏、文件管理、数据管理,以及通过 USB/网络和电脑传输文件。这里用的是 DBIPatcher 发布的 DBI.nro,必须和下面的中文翻译文件配套。",
+      "note": "翻译文件只兼容同一个发布版里的 DBI.nro,所以 DBI.nro 也取自 DBIPatcher,不再用 rashevskyv/dbi。升级时 dbi 与 dbi-translation-zhcn 的 tag 必须同时改。"
+    },
+    {
+      "id": "dbi-translation-zhcn",
+      "repo": "rashevskyv/DBIPatcher",
+      "tag": "921",
+      "asset": "^translation_zhcn\\.bin$",
+      "type": "file",
+      "dest": "switch/DBI/translation.bin",
+      "purpose": "DBI 的简体中文翻译文件(AI 生成的翻译)。放在 DBI.nro 同目录,文件名必须是 translation.bin,因此安装时从 translation_zhcn.bin 改名。需要繁体可把 asset 改成 translation_zhtw.bin。",
+      "note": "只兼容同一发布版的 DBI.nro,tag 要与 dbi 组件保持一致。"
+    },
+    {
+      "id": "jksv",
+      "repo": "J-D-K/JKSV",
+      "tag": "latest",
+      "asset": "^JKSV\\.nro$",
+      "type": "file",
+      "dest": "switch/JKSV/JKSV.nro",
+      "note": "tag 含斜杠(12/02/2025),所以用 latest",
+      "purpose": "存档备份与恢复工具,把游戏存档导出到 SD 卡,也能还原。"
+    },
+    {
+      "id": "lockpick-rcm-pro",
+      "repo": "sthetix/Lockpick_RCM_Pro",
+      "tag": "2.2.0",
+      "asset": "^Lockpick_RCM_Pro-.*\\.zip$",
+      "type": "zip",
+      "purpose": "hekate 里的 payload(小工具):从你自己的主机提取密钥(prod.keys、title.keys),供电脑端工具使用;同时会自动备份 PRODINFO 到 SD 卡的 /backup/ 下。",
+      "note": "第三方分支,未审计源码。来历:shchmue/Lockpick_RCM(已被 GitHub 因法律原因屏蔽,HTTP 451)→ THZoria/Lockpick_RCMaster → sthetix/Lockpick_RCM_Pro。zip 内为 bootloader/payloads/Lockpick_RCM_Pro.bin 和 config/lockpick_rcm_pro/config.ini。"
+    },
+    {
+      "id": "tegraexplorer",
+      "repo": "suchmememanyskill/TegraExplorer",
+      "tag": "latest",
+      "asset": "^TegraExplorer\\.bin$",
+      "type": "file",
+      "dest": "bootloader/payloads/TegraExplorer.bin",
+      "purpose": "hekate 里的 payload(小工具):不进系统就能浏览和修改 SD 卡、NAND 里的文件,还支持脚本。"
+    },
+    {
+      "id": "commonproblemresolver",
+      "repo": "zdm65477730/CommonProblemResolver",
+      "tag": "latest",
+      "asset": "^CommonProblemResolver\\.bin$",
+      "type": "file",
+      "dest": "bootloader/payloads/CommonProblemResolver.bin",
+      "purpose": "hekate 里的 payload(小工具):用来排查和修复常见的启动/文件问题。"
+    },
+    {
+      "id": "sphaira",
+      "repo": "NaGaa95/sphaira",
+      "tag": "1.0.9",
+      "asset": "^sphaira\\.zip$",
+      "type": "zip",
+      "purpose": "自制软件菜单,作为 switch/sphaira/ 下的一个应用启动,不替换自带的 hbmenu。",
+      "note": "原仓库 ITotalJustice/sphaira 已被其所有者转移到 NaGaa95/sphaira(ITotalJustice 账号仍存在,README 与 wiki 仍指向旧地址,提交历史完整、仍在活跃更新)。是否为原作者自愿交接未能证实,可到 README 里 GBAtemp 帖或 Discord 核实;二进制未审计。 并让 Sphaira 接管相册入口:先把大气层自带的官方 hbmenu.nro 备份为 switch/hbmenu.nro,再把 sphaira.nro 复制成根目录 hbmenu.nro(效果等同 Sphaira 自带的“Replace hbmenu on exit”开关,备份位置也一致,所以关掉该开关时能还原)。此组件必须排在 atmosphere 之后。想改回官方 hbmenu,删掉这两条 post 即可。",
+      "post": [
+        {
+          "copy": "hbmenu.nro",
+          "to": "switch/hbmenu.nro"
+        },
+        {
+          "copy": "switch/sphaira/sphaira.nro",
+          "to": "hbmenu.nro"
+        }
+      ]
+    },
+    {
+      "id": "missioncontrol",
+      "repo": "ndeadly/MissionControl",
+      "tag": "v0.16.1",
+      "asset": "^MissionControl-.*\\.zip$",
+      "type": "zip",
+      "purpose": "让第三方蓝牙手柄(如 Xbox、PlayStation 系列等)能通过蓝牙连接到 Switch,具体支持的型号以项目说明为准。系统模块 + 蓝牙/HID 补丁。",
+      "note": "zip 里带 atmosphere/exefs_patches 下的 bluetooth_patches、btm_patches、hid_patches,正是参考包里那三个补丁目录的来源(参考包只有补丁、没有系统模块本体 010000000000bd00)。需实机验证与固件 23.0.1 的兼容性。",
+      "post": [
+        {
+          "rm": "atmosphere/contents/010000000000bd00/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "nx-activity-log",
+      "repo": "zdm65477730/NX-Activity-Log",
+      "tag": "v1.6.0",
+      "asset": "^NX-Activity-Log\\.nro$",
+      "type": "file",
+      "dest": "switch/NX-Activity-Log/NX-Activity-Log.nro",
+      "purpose": "查看游戏游玩记录(游玩时长、启动次数等)的应用。",
+      "note": "仓库来历(是否为 tallbl0nde/NX-Activity-Log 的分支)未核实,二进制未审计。安装路径 switch/NX-Activity-Log/ 是按常规约定,未在真机上确认。"
+    },
+    {
+      "id": "sys-con",
+      "repo": "o0Zz/sys-con",
+      "tag": "2.1.0",
+      "asset": "^sys-con-.*\\.zip$",
+      "type": "zip",
+      "purpose": "有线手柄/USB 手柄驱动:把插在底座或转接头上的 USB 手柄(Xbox 360/One、PS 系列、部分第三方手柄等)当作 Switch 手柄用。含系统模块、配置程序 switch/sys-con.nro 和 config/sys-con/config.ini。",
+      "note": "o0Zz 是 cathery/sys-con(2.0 之前)的后继维护分支,是否为原作者交接未核实,二进制未审计。酸菜鱼包里的是更旧的一版(系统模块 185 KB,这里 211 KB),不是同一份。按你定的开机自启策略改为手动:需要时在 ovl-sysmodules 里打开(无需重启)。想开机自启:删掉下面的 rm 并把 690000000000000D 加进 boot2_flags。",
+      "post": [
+        {
+          "rm": "atmosphere/contents/690000000000000D/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "emuiibo",
+      "repo": "XorTroll/emuiibo",
+      "tag": "1.1.3",
+      "asset": "^emuiibo\\.zip$",
+      "type": "zip",
+      "strip": "SdOut",
+      "purpose": "amiibo 模拟器:用保存的虚拟 amiibo 数据代替实体 amiibo 刷游戏。含系统模块、overlay 和 /emuiibo/ 数据目录。",
+      "note": "zip 外层多套了一层 SdOut/,用 strip 去掉。发布页另有 emuiigen.jar(电脑端生成工具),不在包内。",
+      "post": [
+        {
+          "rm": "atmosphere/contents/0100000000000352/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "ldn-mitm",
+      "repo": "DefenderOfHyrule/ldn_mitm",
+      "tag": "v1.22.2",
+      "asset": "^ldn_mitm\\.zip$",
+      "type": "zip",
+      "purpose": "让本地联机游戏改走局域网/网络联机(通常配合 switch-lan-play 使用)。含系统模块、配置 overlay 和配置应用。",
+      "note": "选 DefenderOfHyrule 分支而非原版 spacemeowx2:其 README 版本表写明 ldn_mitm 1.22.2 对应 Atmosphere 1.12.2(与本包一致),原版最新 1.25.1 只对应 AMS 1.11.1。升级大气层时需同步核对版本表。",
+      "post": [
+        {
+          "rm": "atmosphere/contents/4200000000000010/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "sysdvr",
+      "repo": "exelix11/SysDVR",
+      "tag": "v6.3",
+      "asset": "^SysDVR\\.zip$",
+      "type": "zip",
+      "purpose": "把 Switch 的画面和声音通过 USB 或网络传到电脑/手机(需要另装对应客户端)。这里装的是 Switch 端:系统模块 + SysDVR-conf 配置应用。",
+      "note": "选完整版 SysDVR.zip(而非 SysDVR-USB-Only.zip)。发布页的各平台客户端不在包内。Ultrahand 里预登记的 SysDVR.ovl 这个版本没有对应 overlay,用 switch/SysDVR-conf.nro 配置。",
+      "post": [
+        {
+          "rm": "atmosphere/contents/00FF0000A53BB665/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "reversenx-rt",
+      "repo": "masagrator/ReverseNX-RT",
+      "tag": "2.2.1",
+      "asset": "^ReverseNX-RT-ovl\\.ovl$",
+      "type": "file",
+      "dest": "switch/.overlays/ReverseNX-RT.ovl",
+      "purpose": "强制让游戏按掌机模式或底座模式运行(比如掌机下用底座的分辨率),常与 sys-clk 配合。",
+      "note": "依赖 SaltyNX 1.4.3+(本包有 2.1.4)和 Tesla 环境(Ultrahand 提供)。文件名按 Ultrahand 已登记的 ReverseNX-RT.ovl 命名,会显示为\"底座模式\"。"
+    },
+    {
+      "id": "wiliwili",
+      "repo": "xfangfang/wiliwili",
+      "tag": "v1.6.0",
+      "asset": "^wiliwili-NintendoSwitch\\.zip$",
+      "type": "zipfile",
+      "member": "wiliwili/wiliwili.nro",
+      "dest": "switch/wiliwili/wiliwili.nro",
+      "purpose": "哔哩哔哩的第三方客户端(Switch 版),可以在主机上看 B 站视频。",
+      "note": "zip 里是 wiliwili/wiliwili.nro,用 zipfile 只取这一个文件(zip 里的说明文件不带)。参考包里的 wiliwili.nro 与 v1.6.0 大小相同但内容不同(约 70% 字节不同),应是不同版本的构建。"
+    },
+    {
+      "id": "edizon-app",
+      "repo": "tomvita/EdiZon-SE",
+      "tag": "3.8.37a",
+      "asset": "^edizon\\.zip$",
+      "type": "zipfile",
+      "member": "switch/edizon/EdiZon.nro",
+      "dest": "switch/EdiZon/EdiZon.nro",
+      "purpose": "金手指(作弊码)管理与搜索应用;与 edizon-overlay 配套使用。",
+      "note": "tomvita 原版。3.8.37a 是为兼容 Atmosphere 1.10.0+ 重新编译的版本(发布说明)。用户指定此仓库。只取 edizon.zip 里的 EdiZon.nro;该 zip 还捆绑了 Breeze、sys-ftpd-10k 配置、reboot_to_hekate.nro 和两个额外系统模块(420000000000000F、420000000000012B),这里不装。发布页另有 EdiZon_alt.zip(去掉 dmnt title id 检查的特殊版,作者说不需要就忽略),未选用。界面基本是英文:我数过,参考包里的 EdiZon.nro 有 688 个中文片段,此版本几乎没有。"
+    },
+    {
+      "id": "nxthemes-installer",
+      "repo": "exelix11/SwitchThemeInjector",
+      "tag": "nxt-3.0.2",
+      "asset": "^NXThemesInstaller\\.nro$",
+      "type": "file",
+      "dest": "switch/NXThemesInstaller/NXThemesInstaller.nro",
+      "purpose": "主题安装工具,把主题安装到 HOME 菜单。",
+      "note": "参考包里的版本更旧(8.2MB),这里是 2026-09 的 nxt-3.0.2(10.5MB)。"
+    },
+    {
+      "id": "linkalho",
+      "repo": "impeeza/linkalho",
+      "tag": "v2.0.2",
+      "asset": "^linkalho-v.*\\.zip$",
+      "type": "zip",
+      "purpose": "离线关联 NNID 账号的工具:关联或取消关联已有账号而不丢存档,操作时会自动备份到 /switch/linkalho/backups(据 GameBrew 的描述,我没有逐项核对)。",
+      "note": "原作者仓库 rdmrocha/linkalho 现在在 GitHub 上返回 404,这里用的是 impeeza 的仓库(impeeza 也是 sys-patch 的作者)。两者的关系我没能证实,二进制未审计。据 GameBrew:\"重启到 payload\"在 Mariko 主机上不可用。"
+    },
+    {
+      "id": "tencent-switcher-gui",
+      "repo": "CaiMiao/Tencent-switcher-GUI",
+      "tag": "0.1.1",
+      "asset": "^tencent-switcher-gui\\.nro$",
+      "type": "file",
+      "dest": "switch/tencent-switcher-gui.nro",
+      "purpose": "国行(腾讯版)主机专用:在腾讯模式与国际模式之间切换,不用改 prodinfo。非国行主机用不上。",
+      "note": "已核实:发布版 0.1.1 与参考包里的文件 md5 完全一致。据 GameBrew:该工具可解除国行的 eShop 与界面区域限制,但联网仍有较大风险。"
+    },
+    {
+      "id": "nsp-forwarder",
+      "repo": "TooTallNate/switch-nsp-forwarder",
+      "tag": "0.0.8",
+      "asset": "^nsp-forwarder\\.nro$",
+      "type": "file",
+      "dest": "switch/nsp-forwarder/nsp-forwarder.nro",
+      "purpose": "在主机上生成并安装 NSP 转发器(NSP→NRO forwarder),让自制软件以 HOME 菜单图标的形式出现并直接启动(README 标题:Generate and Install NSP to NRO forwarders on your Switch)。",
+      "note": "发布页还有 nsp-forwarder.nsp(应用自身的安装包形式),包内不带,只装 .nro。装转发器 NSP 需要系统放行未签名的 NSP,本包由 sys-patch 的 [es] 补丁提供(config.ini 里已开启)。安装路径 switch/nsp-forwarder/ 是按常规约定,未在真机确认。作者 TooTallNate(nx.js 作者),二进制未审计。"
+    },
+    {
+      "id": "fizeau",
+      "repo": "averne/Fizeau",
+      "tag": "v2.8.3",
+      "asset": "^Fizeau-.*\\.zip$",
+      "type": "zip",
+      "purpose": "屏幕色彩调节:调色温、饱和度、色相,单独校正颜色通道,调对比度、伽马、亮度,可按日出日落定时自动切换,还能调暗屏幕。原理是利用 GPU 自带的颜色管理单元(CMU)。含系统模块、应用、overlay 和配置。",
+      "note": "zip 带 atmosphere/exefs_patches/nvnflinger_cmu(28 个补丁),正是参考包里那 27 个补丁的来源(参考包只有补丁、没有本体)。Ultrahand 里已预登记 Fizeau.ovl 为\"色彩调节\"。其 README 写明只支持最新版大气层,与 AMS 1.12.2 的兼容性未核实。有用户反馈旧版本在熄屏或重启后需重新打开 overlay 才生效(搜索结果标题,未核实是否仍存在)。 2026-11-15 上游重传了同名 zip:内容套了一层 Fizeau-2.8.3-5bf3f0d/(用 strip 去掉),并多 1 个 nvnflinger_cmu 补丁;程序文件逐字节不变。升级 tag 时 strip 目录名要一起改。",
+      "strip": "Fizeau-2.8.3-5bf3f0d",
+      "post": [
+        {
+          "rm": "atmosphere/contents/0100000000000F12/flags/boot2.flag"
+        }
+      ]
+    },
+    {
+      "id": "nextendo",
+      "repo": "NextendoNetwork/Prelude-Nextendo",
+      "host": "git.nextendo.network",
+      "tag": "v5.0.2",
+      "asset": "^nextendo\\.nro$",
+      "type": "file",
+      "dest": "switch/nextendo.nro",
+      "purpose": "Nextendo(Prelude):让主机连接第三方私服(Nextendo 网络)而不是任天堂官方服务器。在应用里切换 Nextendo 模式 / Nintendo 模式;切到 Nextendo 模式时它才会改动 SD 卡(hosts、系统补丁、DNS 系统模块等),切回 Nintendo 模式会撤销。",
+      "note": "托管在项目自己的 Forgejo 服务器(git.nextendo.network),不在 GitHub(旧版应用内更新已连不上 GitHub)。25MB,第三方二进制,未审计。Nextendo 模式会: 改写 atmosphere/hosts/*.txt(先备份为 .bak)、改 atmosphere/config/system_settings.ini、装 DNS 系统模块(4200000000000666,开机自启)、装“关闭证书校验”补丁(系统 ssl 与浏览器)。从其内嵌域名看会涉及 accounts.nintendo.com / baas.nintendo.com,所以 Nextendo 模式下不要登录真实的任天堂账号。以上为对二进制字符串的推断,未实测。"
+    },
+    {
+      "id": "hb-appstore",
+      "repo": "fortheusers/hb-appstore",
+      "tag": "v2.3.2",
+      "asset": "^switch-extracttosd\\.zip$",
+      "type": "zip",
+      "purpose": "自制软件商店(Homebrew App Store):在主机上联网浏览、下载、更新自制软件。",
+      "note": "用官方 Switch 解压包,会放到 switch/appstore/(含 .get/repos.json 软件源列表和背景音乐)。v2.3.2 发布于 2023-03,较旧,是否仍能正常联网取包未实测。SwitchScript 里的“黑商店”只是它给这个工具起的叫法。"
+    },
+    {
+      "id": "switch-90dns-tester",
+      "repo": "meganukebmp/Switch_90DNS_tester",
+      "tag": "v1.1.0",
+      "asset": "^Switch_90DNS_tester\\.nro$",
+      "type": "file",
+      "dest": "switch/Switch_90DNS_tester/Switch_90DNS_tester.nro",
+      "purpose": "检测 90DNS 屏蔽是否生效:测试主机能不能连上任天堂服务器。屏蔽生效 = 连不上。用来验证 atmosphere/hosts 里的屏蔽规则。",
+      "note": "注意:进入 Nextendo 模式后 hosts 会被它改写,此时测试结果不代表原来的屏蔽状态。"
+    },
+    {
+      "id": "switch-time",
+      "repo": "3096/switch-time",
+      "tag": "0.1.6",
+      "asset": "^switch-time\\.nro$",
+      "type": "file",
+      "dest": "switch/switch-time.nro",
+      "purpose": "修改主机系统时间/时区(EmuNAND 与 SysNAND 时钟可分别设置),也能手动对时。"
+    },
+    {
+      "id": "safe-reboot-shutdown",
+      "repo": "dezem/Safe_Reboot_Shutdown",
+      "tag": "1.2",
+      "asset": "^Safe_Reboot_Shutdown\\.zip$",
+      "type": "zipfile",
+      "member": "Safe_Reboot_Shutdown.nro",
+      "dest": "switch/Safe_Reboot_Shutdown.nro",
+      "purpose": "按 L 关机、按 R 重启的小工具,比长按电源键安全。",
+      "note": "上游仓库已归档(2023-05 之后不再更新),版本固定为 1.2(2022-10);二进制未审计。你原包里的同名 nro 大小不同(185 KB,上游 277 KB),不是逐字节同一份,来源未知。"
+    },
+    {
+      "id": "simplemoddownloader",
+      "repo": "PoloNX/SimpleModDownloader",
+      "tag": "2.3.0",
+      "asset": "^SimpleModDownloader\\.nro$",
+      "type": "file",
+      "dest": "switch/SimpleModDownloader/SimpleModDownloader.nro",
+      "purpose": "在主机上直接下载并安装游戏 Mod(据其说明来源是 GameBanana),Mod 通过 LayeredFS 放进 atmosphere/contents/。"
+    },
+    {
+      "id": "moonlight",
+      "repo": "XITRIX/Moonlight-Switch",
+      "tag": "v1.5.0",
+      "asset": "^Moonlight-Switch\\.nro$",
+      "type": "file",
+      "dest": "switch/Moonlight/Moonlight-Switch.nro",
+      "purpose": "Moonlight 客户端:把电脑上的游戏串流到 Switch 上玩(电脑端需要 NVIDIA GameStream 或 Sunshine 之类的串流服务)。"
+    },
+    {
+      "id": "switchfin",
+      "repo": "dragonflylee/switchfin",
+      "tag": "0.9.5",
+      "asset": "^Switchfin\\.nro$",
+      "type": "file",
+      "dest": "switch/Switchfin/Switchfin.nro",
+      "purpose": "Jellyfin 媒体库客户端:播放你自建的 Jellyfin 服务器上的影音。"
+    },
+    {
+      "id": "quickntp",
+      "repo": "zdm65477730/QuickNTP",
+      "tag": "1.6.0",
+      "asset": "^QuickNTP\\.zip$",
+      "type": "zip",
+      "purpose": "时间同步浮窗:用网络对时校准系统时间。你的 hosts 屏蔽了任天堂服务器,主机无法自动校时,时间可能慢慢走偏。",
+      "note": "选了 zdm65477730 的构建而不是上游 nedex/QuickNTP:它带 zh-Hans 中文语言文件,配置路径是 config/QuickNTP/config.ini;上游(同为 1.6.0)没有中文,配置是 config/quickntp.ini,两者的 .ovl 文件内容不同,差异原因未核实。想换回上游,改 repo 为 nedex/QuickNTP、asset 为 ^quickntp-.*\\.zip$。"
+    },
+    {
+      "id": "simplemodmanager",
+      "repo": "nadrino/SimpleModManager",
+      "tag": "2.1.4",
+      "asset": "^SimpleModManager\\.nro$",
+      "type": "file",
+      "dest": "switch/SimpleModManager/SimpleModManager.nro",
+      "purpose": "Mod 管理器:管理放在 SD 卡 /mods/ 下的游戏 Mod(LayeredFS),按预设一键启用或停用。用法:Mod 按 /mods/<游戏名>/<Mod名>/<与 atmosphere 目录一致的结构> 放置。",
+      "note": "只装 nro。上游 2.1.0 起的发布已不再带 Tesla 叠加层(旧版 1.6.0~2.0.4 才有 SimpleModManagerOverlay.ovl),也没有装 SimpleModManagerConsole.nro。需要自己在 SD 卡根目录建 /mods/ 文件夹。参考包里的 Ultrahand 配置有一条 SimpleModManagerOverlay.ovl(“MOD管理”)是遗留项,对应的 .ovl 并不存在。与 SimpleModDownloader(PoloNX,负责下载 Mod)是不同的工具。"
+    }
+  ],
+  "required_files": [
+    "payload.bin",
+    "boot.ini",
+    "boot.dat",
+    "exosphere.ini",
+    "hbmenu.nro",
+    "atmosphere/package3",
+    "atmosphere/reboot_payload.bin",
+    "atmosphere/config/override_config.ini",
+    "atmosphere/config/system_settings.ini",
+    "atmosphere/hosts/emummc.txt",
+    "atmosphere/hosts/sysmmc.txt",
+    "bootloader/hekate_ipl.ini",
+    "bootloader/sys/nyx.bin",
+    "bootloader/payloads/fusee.bin",
+    "warmboot_mariko/wb_16.bin",
+    "atmosphere/contents/420000000007E51A/exefs.nsp",
+    "switch/.overlays/ovlmenu.ovl",
+    "config/ultrahand/config.ini",
+    "switch/hbmenu.nro",
+    "switch/sphaira/sphaira.nro"
+  ],
+  "boot2_flags": [
+    "420000000007E51A",
+    "420000000000000B",
+    "00FF0000636C6BFF"
+  ]
+}

@@ -13,15 +13,15 @@
   },
   "ultrahand": {
     "repo": "ppkantorski/Ultrahand-Overlay",
-    "tag": "v2.5.4",
+    "tag": "v2.6.5",
     "asset": "sdout.zip",
-    "sha256": "1e0ed6d7112f6283578220f3d3378fe27b1cd14910b28256f03fe232b284c944"
+    "sha256": "560ad5eb67069744d035bbd7b3d474fc6b56d2ce4446cc8177f71a9aa22298bc"
   },
   "sys-clk": {
     "repo": "retronx-team/sys-clk",
-    "tag": "2.0.1",
-    "asset": "sys-clk-2.0.1-21fix.zip",
-    "sha256": "2099d960644afb07564b803d5b06bd37554cb186d5bac8868da96307148a5cd7"
+    "tag": "2.0.2",
+    "asset": "sys-clk-2.0.2.zip",
+    "sha256": "e22506d205fa0cda4c491c7d059efdba33a97fdcc910c8b50e5f8727a7925572"
   },
   "sys-patch": {
     "repo": "impeeza/sys-patch",
@@ -103,9 +103,9 @@
   },
   "sphaira": {
     "repo": "NaGaa95/sphaira",
-    "tag": "1.0.9",
+    "tag": "1.1.2",
     "asset": "sphaira.zip",
-    "sha256": "65455e72389d549e35310fc1f804fb4db9d508f0ee841dc5111173b6505892ec"
+    "sha256": "6f51373b3b7e34691626e1a2eb4a74f3e2596d83ac8c34ed0fbf293d3a7971e1"
   },
   "missioncontrol": {
     "repo": "ndeadly/MissionControl",
@@ -223,9 +223,9 @@
   },
   "switchfin": {
     "repo": "dragonflylee/switchfin",
-    "tag": "0.9.5",
+    "tag": "1.0.0",
     "asset": "Switchfin.nro",
-    "sha256": "bcfc7dadd6bf3609062ddba88b6e1faf3e5a45756488fd66e0080239cbc8073e"
+    "sha256": "c96ca5341d411213aed783ad0b93229298bca941539ed964d0b000a4475d1331"
   },
   "quickntp": {
     "repo": "zdm65477730/QuickNTP",
@@ -253,8 +253,8 @@
   },
   "sys-con": {
     "repo": "o0Zz/sys-con",
-    "tag": "2.1.0",
-    "asset": "sys-con-2.1.0.zip",
-    "sha256": "5619f440c99799cd922ce1ee58abd0e0128b214833dde3be8f740c5d7d60feb9"
+    "tag": "2.1.3",
+    "asset": "sys-con-2.1.3.zip",
+    "sha256": "399cee1adcd04e6d18c3c1794ae6c56ff381cc06a049e2c09232f26f6f41298f"
   }
 }

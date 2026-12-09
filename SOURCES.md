@@ -43,10 +43,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 浮窗菜单,在游戏或系统界面里按 L+R+↓ 呼出(默认 L+↓ 已改掉,避免误触或与游戏按键冲突),集中调用各个 overlay。自带加载 overlay 的系统模块(ovlloader)以及语言、主题、音效。
 - 仓库: https://github.com/ppkantorski/Ultrahand-Overlay
-- 版本: v2.5.4 — https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.5.4
+- 版本: v2.6.5 — https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.6.5
 - 文件: sdout.zip
-- 下载: https://github.com/ppkantorski/Ultrahand-Overlay/releases/download/v2.5.4/sdout.zip
-- sha256: 1e0ed6d7112f6283578220f3d3378fe27b1cd14910b28256f03fe232b284c944
+- 下载: https://github.com/ppkantorski/Ultrahand-Overlay/releases/download/v2.6.5/sdout.zip
+- sha256: 560ad5eb67069744d035bbd7b3d474fc6b56d2ce4446cc8177f71a9aa22298bc
 - 安装: 解压到 SD 卡根目录
 - 备注: 浮窗菜单 + ovlloader(7E51A/7E51B)+ 语言/主题/音效,一个包全带,所以不再单独装 nx-ovlloader
 
@@ -54,12 +54,12 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: CPU/GPU/内存的超频与降频,可以按游戏分别设置。包含系统模块和一个 overlay。
 - 仓库: https://github.com/retronx-team/sys-clk
-- 版本: 2.0.1 — https://github.com/retronx-team/sys-clk/releases/tag/2.0.1
-- 文件: sys-clk-2.0.1-21fix.zip
-- 下载: https://github.com/retronx-team/sys-clk/releases/download/2.0.1/sys-clk-2.0.1-21fix.zip
-- sha256: 2099d960644afb07564b803d5b06bd37554cb186d5bac8868da96307148a5cd7
+- 版本: 2.0.2 — https://github.com/retronx-team/sys-clk/releases/tag/2.0.2
+- 文件: sys-clk-2.0.2.zip
+- 下载: https://github.com/retronx-team/sys-clk/releases/download/2.0.2/sys-clk-2.0.2.zip
+- sha256: e22506d205fa0cda4c491c7d059efdba33a97fdcc910c8b50e5f8727a7925572
 - 安装: 解压到 SD 卡根目录(排除 README.md)
-- 备注: 官方 2.0.1 是 2024-10 的版本,你原包里的是 2025-11 构建(来源未知),23.0.1 上请实机验证。zip 里自带的 switch/sys-clk-manager.nro(sys-clk 的图形配置程序)现已保留。
+- 备注: 官方 2.0.2 修复管理器标题显示并针对较新固件重新编译;23.0.1 上请实机验证。zip 里自带的 switch/sys-clk-manager.nro 已保留。
 
 ## sys-patch
 
@@ -203,10 +203,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 自制软件菜单,作为 switch/sphaira/ 下的一个应用启动,不替换自带的 hbmenu。
 - 仓库: https://github.com/NaGaa95/sphaira
-- 版本: 1.0.9 — https://github.com/NaGaa95/sphaira/releases/tag/1.0.9
+- 版本: 1.1.2 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.2
 - 文件: sphaira.zip
-- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.0.9/sphaira.zip
-- sha256: 65455e72389d549e35310fc1f804fb4db9d508f0ee841dc5111173b6505892ec
+- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.2/sphaira.zip
+- sha256: 6f51373b3b7e34691626e1a2eb4a74f3e2596d83ac8c34ed0fbf293d3a7971e1
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"copy":"hbmenu.nro","to":"switch/hbmenu.nro"} ; {"copy":"switch/sphaira/sphaira.nro","to":"hbmenu.nro"}
 - 备注: 原仓库 ITotalJustice/sphaira 已被其所有者转移到 NaGaa95/sphaira(ITotalJustice 账号仍存在,README 与 wiki 仍指向旧地址,提交历史完整、仍在活跃更新)。是否为原作者自愿交接未能证实,可到 README 里 GBAtemp 帖或 Discord 核实;二进制未审计。 并让 Sphaira 接管相册入口:先把大气层自带的官方 hbmenu.nro 备份为 switch/hbmenu.nro,再把 sphaira.nro 复制成根目录 hbmenu.nro(效果等同 Sphaira 自带的“Replace hbmenu on exit”开关,备份位置也一致,所以关掉该开关时能还原)。此组件必须排在 atmosphere 之后。想改回官方 hbmenu,删掉这两条 post 即可。
@@ -238,10 +238,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 有线手柄/USB 手柄驱动:把插在底座或转接头上的 USB 手柄(Xbox 360/One、PS 系列、部分第三方手柄等)当作 Switch 手柄用。含系统模块、配置程序 switch/sys-con.nro 和 config/sys-con/config.ini。
 - 仓库: https://github.com/o0Zz/sys-con
-- 版本: 2.1.0 — https://github.com/o0Zz/sys-con/releases/tag/2.1.0
-- 文件: sys-con-2.1.0.zip
-- 下载: https://github.com/o0Zz/sys-con/releases/download/2.1.0/sys-con-2.1.0.zip
-- sha256: 5619f440c99799cd922ce1ee58abd0e0128b214833dde3be8f740c5d7d60feb9
+- 版本: 2.1.3 — https://github.com/o0Zz/sys-con/releases/tag/2.1.3
+- 文件: sys-con-2.1.3.zip
+- 下载: https://github.com/o0Zz/sys-con/releases/download/2.1.3/sys-con-2.1.3.zip
+- sha256: 399cee1adcd04e6d18c3c1794ae6c56ff381cc06a049e2c09232f26f6f41298f
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"rm":"atmosphere/contents/690000000000000D/flags/boot2.flag"}
 - 备注: o0Zz 是 cathery/sys-con(2.0 之前)的后继维护分支,是否为原作者交接未核实,二进制未审计。酸菜鱼包里的是更旧的一版(系统模块 185 KB,这里 211 KB),不是同一份。按你定的开机自启策略改为手动:需要时在 ovl-sysmodules 里打开(无需重启)。想开机自启:删掉下面的 rm 并把 690000000000000D 加进 boot2_flags。
@@ -449,10 +449,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: Jellyfin 媒体库客户端:播放你自建的 Jellyfin 服务器上的影音。
 - 仓库: https://github.com/dragonflylee/switchfin
-- 版本: 0.9.5 — https://github.com/dragonflylee/switchfin/releases/tag/0.9.5
+- 版本: 1.0.0 — https://github.com/dragonflylee/switchfin/releases/tag/1.0.0
 - 文件: Switchfin.nro
-- 下载: https://github.com/dragonflylee/switchfin/releases/download/0.9.5/Switchfin.nro
-- sha256: bcfc7dadd6bf3609062ddba88b6e1faf3e5a45756488fd66e0080239cbc8073e
+- 下载: https://github.com/dragonflylee/switchfin/releases/download/1.0.0/Switchfin.nro
+- sha256: c96ca5341d411213aed783ad0b93229298bca941539ed964d0b000a4475d1331
 - 安装: 单文件 → switch/Switchfin/Switchfin.nro
 
 ## quickntp

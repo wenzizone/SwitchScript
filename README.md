@@ -59,19 +59,19 @@ JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时�
 - [ ] **easyworld/hekate(中文 Nyx)**:第三方构建,与官方 v6.5.5 只差 `nyx.bin`,我没审计它的源码差异。它在 CFW 启动前以最高权限运行。
 - [ ] **hb-appstore、Switch_90DNS_tester、SimpleModDownloader、Moonlight、Switchfin、QuickNTP**:新增,均未在真机验证。hb-appstore v2.3.2 发布于 2023 年,较旧;QuickNTP 选了带中文的 zdm65477730 构建(上游 nedex/QuickNTP 无中文);Switchfin 的 nro 有 67MB,Moonlight 17MB,所以 zip 涨到约 161MB。
 - [ ] **switch-time / Safe_Reboot_Shutdown / sys-clk-manager**(参考酸菜鱼包补的):switch-time 取上游 0.1.6(对方包是 0.1.5);Safe_Reboot_Shutdown 取上游 1.2(仓库已归档,二进制与对方包不是同一份,未审计);sys-clk-manager 是 sys-clk zip 自带的,已取消排除。ReverseNX-Tool 暂未加:masagrator 的仓库已 404,对方包里是 3.2.0 的 “mod” 构建,来源待定。
-- [ ] **sys-con**(有线手柄驱动,参考酸菜鱼包):取 o0Zz/sys-con 2.1.0,比对方包里的更新;默认手动(用的时候在 ovl-sysmodules 里开一次,无需重启);未实机验证,二进制未审计。
+- [ ] **sys-con**(有线手柄驱动,参考酸菜鱼包):取 o0Zz/sys-con 2.1.3,比对方包里的更新;默认手动(用的时候在 ovl-sysmodules 里开一次,无需重启);未实机验证,二进制未审计。
 - [ ] **`enable_mem_mode=1`**(根目录 `exosphere.ini`):参考酸菜鱼包。该项真实存在于大气层,但官方说明只是“是否按引导配置的内存模式处理零售机,零售机默认上限 4GB”;对方更新日志把它和“40M 内存装大 MOD”联系起来,这一点未核实。对方把它放在 `/config/exosphere.ini`,大气层读取的是根目录 `exosphere.ini`,所以这里放到根目录。未实机验证。
 - [ ] **Ultrahand 主菜单的中文“重启 / Hekate 引导 / Hekate 挂载 / 关机”**:`overlay/switch/.packages/package.ini` 取自酸菜鱼包(原包里 SCY Tool 的顶层菜单文件),覆盖 Ultrahand 自带的英文版。“重启”下列出的是 `hekate_ipl.ini` 里的启动项,本包的项名带括号和空格,能否被 `reboot boot` 正确识别未实测。酸菜鱼包的 `SCY Tool/` 子目录(隐藏真实入口、金手指默认、充电速度等配置工具)未带入。
 - [ ] **SimpleModManager**:2.1.4,只装 nro(`switch/SimpleModManager/`)。使用前要在 SD 卡根目录自己建 `/mods/` 文件夹。参考包里 Ultrahand 配置的 `SimpleModManagerOverlay.ovl` 条目是遗留项,上游当前版本已不带叠加层。
 - [ ] **Nextendo**:`switch/nextendo.nro` v5.0.2,取自项目自己的 Forgejo 服务器(`git.nextendo.network`),不是 GitHub。第三方二进制、未审计。只装 NRO 本身不会改任何东西,在应用里切到 Nextendo 模式才会改 hosts、`system_settings.ini`、装 DNS 系统模块和“关闭证书校验”补丁(推断自二进制字符串,未实测)。manifest 里用 `"host"` 字段指定非 GitHub 服务器(Forgejo/Gitea 走其 API)。
-- [ ] **sphaira**:原仓库 `ITotalJustice/sphaira` 已被所有者转移到 `NaGaa95/sphaira`(转移而非改名),已启用 1.0.9。是否为原作者自愿交接未能证实,二进制未审计。
+- [ ] **sphaira**:原仓库 `ITotalJustice/sphaira` 已被所有者转移到 `NaGaa95/sphaira`(转移而非改名),已启用 1.1.2。是否为原作者自愿交接未能证实,二进制未审计。
 - [ ] **Lockpick_RCM_Pro**:原版 `shchmue/Lockpick_RCM` 在 GitHub 返回 HTTP 451,改用第三方分支 `sthetix/Lockpick_RCM_Pro`(2.2.0)。未审计源码。
 - [ ] **Fizeau(屏幕色彩调节)**:已加入 v2.8.3,附带的 `nvnflinger_cmu` 补丁就是参考包里那批补丁的来源。其 README 只声明支持最新版大气层,与 AMS 1.12.2 的兼容性未核实。bluetooth/btm/hid 三个补丁目录由 MissionControl 提供。
 - [ ] **MissionControl、NX-Activity-Log**:新增组件,尚未在真机上验证(含与当前固件的兼容性)。
 - [ ] **emuiibo、ldn_mitm、SysDVR、ReverseNX-RT**:新增组件,尚未在真机上验证。`ldn_mitm` 与大气层版本紧耦合(选了 DefenderOfHyrule 分支,其 1.22.2 对应 AMS 1.12.2),**升级大气层时要同步核对它的版本表**。SysDVR 这个版本没有 overlay,用 `switch/SysDVR-conf.nro` 配置。
 - [ ] **SaltyNX**:参考包里完全没有 `/SaltySD/`(SaltyNX 的核心文件),新包已带上。实机验证:在游戏里打开 FPSLocker,第一行应显示 `NX-FPS plugin is running`。NX-FPS 已并入 SaltyNX,不需要单独安装。
 - [ ] **EdiZon**:原包 `EdiZon.ovl` / `ovlEdiZon.ovl` 与官方 release 大小都对不上,来源待确认;现装的是 proferabg/EdiZon-Overlay。
-- [ ] **sys-clk**:官方 2.0.1 是 2024-10 的版本,原包是 2025-11 的构建。
+- [ ] **sys-clk**:已更新至官方 2.0.2;原包是 2025-11 的构建,需实机验证兼容性。
 - [ ] **Atmosphere 版本与你主机当前固件的兼容性**:未核对 release notes。
 - [ ] `boot.dat`、`warmboot_mariko/wb_16.bin`:原样从原包带来,用途为特定芯片/引导方式(SX 类、Mariko 热启动),确认你是否需要。
 - [ ] **wiliwili、EdiZon 应用、NXThemesInstaller、linkalho、tencent-switcher-gui**:已加入,均未在真机验证。其中 EdiZon 用的是 tomvita 原版 3.8.37a(为兼容大气层 1.10+ 重新编译,但界面基本是英文);linkalho 原仓库 404,改用 impeeza 的仓库;tencent-switcher-gui 仅国行(腾讯版)主机有用。

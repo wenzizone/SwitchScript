@@ -17,4 +17,3 @@ __pycache__/
 # Local binary assets are not published
 *.bin
 *.dat
-*.bmp

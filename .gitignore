@@ -1,7 +1,16 @@
-cache/
-build/
-dist/
+# Build output and downloaded assets
+/cache/
+/build/
+/dist/
+*.zip
+*.7z
+*.tar.gz
+*.tgz
+
+# Operating system files
 .DS_Store
+._*
+Thumbs.db
 
 # Local binary assets are not published
 *.bin

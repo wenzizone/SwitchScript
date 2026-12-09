@@ -95,3 +95,11 @@ CFW 内点"重启"会运行 `atmosphere/reboot_payload.bin`。本包已把它设
 想让重启直接进大气层(fusee,与原包一致):删掉 manifest 里 hekate 组件 `post` 中的 `{ "copy": "payload.bin", "to": "atmosphere/reboot_payload.bin" }` 即可。
 
 改装芯片的"重启"行为因型号而异(有的会每次重新注入 SD 根目录的 `payload.bin`,此时这一项不起作用),未实测。
+
+## GitHub Actions 自动更新
+
+工作流 `.github/workflows/update-package.yml` 每周一北京时间 09:00 检查各启用组件的上游正式版，也可在 Actions 页面手动运行。没有更新时不会构建或发布；有更新时会先构建、验证、更新锁文件并生成来源清单，然后推送版本变更并发布 Release，正文列出各组件的旧版本和新版本。自动发布只保留最新 10 个 `package-` 开头的 Release，不删除其他 Release。
+
+构建需要仓库 Actions secrets `OVERLAY_PART_1` 和 `OVERLAY_PART_2`，它们合起来是本地未提交的 overlay 二进制素材的 base64 编码压缩包。密钥只供工作流构建使用；发布的整合包会包含这些素材。不要在不受信任的工作流中输出密钥。构建仅验证结构与文件完整性，不代表新版组件已通过实机或固件兼容性测试。
+
+上游返回错误、仓库迁移、版本回退、文件校验失败或 Fizeau 压缩包结构异常时，工作流会失败并停止发布，需人工检查；Fizeau 更新时会自动识别压缩包外层目录。GitHub 定时任务可能有延迟，长期无活动的仓库可能暂停定时运行。自动提交和发布需要仓库允许 GitHub Actions 对 contents 写入。

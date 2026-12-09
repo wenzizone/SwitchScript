@@ -11,6 +11,8 @@
 .DS_Store
 ._*
 Thumbs.db
+__pycache__/
+/release-notes.md
 
 # Local binary assets are not published
 *.bin

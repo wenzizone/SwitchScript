@@ -1,0 +1,63 @@
+name: Check and build Switch package
+on:
+  schedule:
+    # Monday 09:00 Asia/Shanghai (UTC+8)
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: switch-package-release
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check upstream releases
+        id: updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_updates.py
+      - name: Restore local overlay assets
+        if: steps.updates.outputs.updated == 'true'
+        env:
+          OVERLAY_PART_1: ${{ secrets.OVERLAY_PART_1 }}
+          OVERLAY_PART_2: ${{ secrets.OVERLAY_PART_2 }}
+        run: |
+          set -euo pipefail
+          test -n "$OVERLAY_PART_1" && test -n "$OVERLAY_PART_2" || { echo 'Missing overlay secrets' >&2; exit 1; }
+          printf '%s%s' "$OVERLAY_PART_1" "$OVERLAY_PART_2" | base64 -d > /tmp/overlay.tar.gz
+          tar -xzf /tmp/overlay.tar.gz
+      - name: Build and verify
+        if: steps.updates.outputs.updated == 'true'
+        run: |
+          ./build.sh build
+          ./build.sh sources
+      - name: Commit and publish
+        if: steps.updates.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add manifest.json manifest.lock.json SOURCES.md
+          git commit -m 'Update upstream components'
+          tag="package-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_RUN_ID}"
+          staging_branch="automation-build-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$staging_branch"
+          gh release create "$tag" dist/*.zip --draft --target "$(git rev-parse HEAD)" --title "Switch 整合包 $tag" --notes-file release-notes.md
+          git push origin HEAD:${{ github.event.repository.default_branch }}
+          gh release edit "$tag" --draft=false
+          git push origin --delete "$staging_branch"
+      - name: Keep latest 10 package releases
+        if: steps.updates.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[] | select(.draft == false and (.tag_name | startswith("package-"))) | [.created_at, .tag_name] | @tsv' | sort -r | tail -n +11 | cut -f2 | while IFS= read -r tag; do
+            [ -n "$tag" ] && gh release delete "$tag" --yes --cleanup-tag
+          done

@@ -28,7 +28,7 @@ JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时�
 | `manifest.lock.json` | 每个资产的 sha256。同 tag 同文件名的内容变了会拒绝构建(防上游被替换) |
 | `overlay/` | 你自己的定制,最后叠加到 SD 根目录,**同名文件覆盖组件自带的** |
 | `scripts/check_updates.py` | 检查上游正式版并生成自动发布说明 |
-| `.github/workflows/update-package.yml` | 每周自动检查、构建和发布 |
+| `.github/workflows/update-package.yml` / `build-package.yml` | 定期检查 / 构建和发布 |
 | `cache/` `build/` `dist/` | 下载缓存 / 暂存区 / 产物(已 gitignore) |
 
 ## 安全护栏
@@ -106,7 +106,7 @@ CFW 内点"重启"会运行 `atmosphere/reboot_payload.bin`。本包已把它设
 
 ## GitHub Actions 自动更新
 
-工作流 `.github/workflows/update-package.yml` 每周一北京时间 09:00 检查各启用组件的上游正式版，也可在 Actions 页面手动运行。没有更新时不会构建或发布；有更新时会先构建、验证、更新锁文件并生成来源清单，然后推送版本变更并发布 Release，正文列出各组件的旧版本和新版本。自动发布只保留最新 10 个 `package-` 开头的 Release，不删除其他 Release。
+工作流 `Check upstream updates` 每周一北京时间 09:00 检查各启用组件的上游正式版，也可在 Actions 页面手动运行。有更新时，它会调用独立的 `Build Switch package` 工作流，构建、验证、更新锁文件并生成来源清单，然后推送版本变更并发布 Release，正文列出各组件的旧版本和新版本。没有更新时不会自动构建；需要随时打包时，可在 Actions 页面选择 `Build Switch package` 并点击 Run workflow，使用当前清单构建并发布。自动发布只保留最新 10 个 `package-` 开头的 Release，不删除其他 Release。
 
 图标 BMP 文件保存在仓库中，无需额外的素材密钥。构建仅验证结构与文件完整性，不代表新版组件已通过实机或固件兼容性测试；特别是 Atmosphère 与 ldn_mitm 等组件的版本关系，仍需人工核对。
 

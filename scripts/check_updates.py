@@ -38,10 +38,13 @@ def get_release(repo, host, tag=None):
         else:
             url = f'https://{host}/api/v1/repos/{repo}/{path}'
         request = urllib.request.Request(url, headers={'User-Agent': 'SwitchScript-update-check'})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            if urllib.parse.urlparse(response.geturl()).hostname != host:
-                raise RuntimeError(f'{repo}: 上游重定向到其他服务器')
-            value = json.load(response)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                if urllib.parse.urlparse(response.geturl()).hostname != host:
+                    raise RuntimeError(f'{repo}: 上游重定向到其他服务器')
+                value = json.load(response)
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f'{host}/{repo}: 获取发布信息失败: {exc}') from exc
         if host == 'gitlab.com':
             release_url = value['_links']['self']
             if not release_url.startswith(f'https://{host}/{repo}/-/releases/'):

@@ -32,12 +32,22 @@ def get_release(repo, host, tag=None):
         if canonical.lower() != repo.lower():
             raise RuntimeError(f'{repo}: 上游重定向到 {canonical}，请人工检查')
     else:
-        url = f'https://{host}/api/v1/repos/{repo}/{path}'
+        if host == 'gitlab.com':
+            suffix = 'permalink/latest' if tag is None else urllib.parse.quote(tag, safe='')
+            url = f'https://{host}/api/v4/projects/{urllib.parse.quote(repo, safe="")}/releases/{suffix}'
+        else:
+            url = f'https://{host}/api/v1/repos/{repo}/{path}'
         request = urllib.request.Request(url, headers={'User-Agent': 'SwitchScript-update-check'})
         with urllib.request.urlopen(request, timeout=30) as response:
             if urllib.parse.urlparse(response.geturl()).hostname != host:
                 raise RuntimeError(f'{repo}: 上游重定向到其他服务器')
             value = json.load(response)
+        if host == 'gitlab.com':
+            release_url = value['_links']['self']
+            if not release_url.startswith(f'https://{host}/{repo}/-/releases/'):
+                raise RuntimeError(f'{repo}: GitLab release 仓库不匹配')
+            value['html_url'] = release_url
+            value['published_at'] = value['released_at']
     if value.get('draft') or value.get('prerelease'):
         raise RuntimeError(f'{repo}: 查询结果不是正式发布')
     cache[key] = value

@@ -18,7 +18,7 @@ Switch 大气层个人整合包构建脚本。按照 `manifest.json` 从各组�
 JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时间大量请求限流,别设太大
 ```
 
-依赖:Bash、`curl`、`jq`、`unzip`、`zip`、`shasum`。网络请求沿用环境里的代理设置。构建脚本解析 GitHub 发布页面；非 GitHub 来源使用对应服务器的 API。自动更新检查另需 Python 3 和 GitHub CLI，并通过 API 查询发布版本。
+依赖:Bash、`curl`、`jq`、`unzip`、`zip`、`shasum`。网络请求沿用环境里的代理设置。构建脚本解析 GitHub 发布页面；非 GitHub 来源使用对应服务器的 API，包括 GitLab 和 Forgejo。自动更新检查另需 Python 3 和 GitHub CLI，并通过 API 查询发布版本。
 
 ## 目录
 
@@ -62,6 +62,8 @@ JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时�
 - 只装一个 EdiZon overlay(原包里两个并存)。
 
 ## 待决定 / 未验证
+
+- [ ] **hacBrewPackLZ**:官方 Switch 版 v1.5.7，用于压缩游戏；尚未实机验证。压缩和更新游戏前请阅读上游说明并保留原始文件。
 
 - [ ] **easyworld/hekate(中文 Nyx)**:第三方构建,与官方 v6.5.5 只差 `nyx.bin`,我没审计它的源码差异。它在 CFW 启动前以最高权限运行。
 - [ ] **hb-appstore、Switch_90DNS_tester、SimpleModDownloader、Moonlight、Switchfin、QuickNTP**:均未在真机验证。hb-appstore v2.3.2 发布于 2023 年,较旧;QuickNTP 选了带中文的 zdm65477730 构建(上游 nedex/QuickNTP 无中文)。

@@ -256,5 +256,11 @@
     "tag": "2.1.3",
     "asset": "sys-con-2.1.3.zip",
     "sha256": "399cee1adcd04e6d18c3c1794ae6c56ff381cc06a049e2c09232f26f6f41298f"
+  },
+  "hacbrewpacklz": {
+    "repo": "ismaellozanoperezserrano/hacbrewpacklz",
+    "tag": "v1.5.7",
+    "asset": "hacBrewPackLZ.nro",
+    "sha256": "bab445ab6d82e36ca4da5f512876d795bcb0fbf34728ff1b528ca9f2492bc01f"
   }
 }

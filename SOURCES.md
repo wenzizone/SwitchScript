@@ -2,7 +2,7 @@
 
 > 由 `./build.sh sources` 根据 manifest.json 与 manifest.lock.json 生成,请勿手改。
 
-共 43 个组件,来自 41 个不同的仓库:启用 43 个,禁用 0 个。
+共 44 个组件,来自 42 个不同的仓库:启用 44 个,禁用 0 个。
 sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之对照。非 GitHub 来源会在仓库行里标出服务器。
 
 ## atmosphere
@@ -476,4 +476,15 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - sha256: 50031babc9fa28da497f2f18751fc0ae6abe1a17db5ae722bff47fda53c13349
 - 安装: 单文件 → switch/SimpleModManager/SimpleModManager.nro
 - 备注: 只装 nro。上游 2.1.0 起的发布已不再带 Tesla 叠加层(旧版 1.6.0~2.0.4 才有 SimpleModManagerOverlay.ovl),也没有装 SimpleModManagerConsole.nro。需要自己在 SD 卡根目录建 /mods/ 文件夹。参考包里的 Ultrahand 配置有一条 SimpleModManagerOverlay.ovl(“MOD管理”)是遗留项,对应的 .ovl 并不存在。与 SimpleModDownloader(PoloNX,负责下载 Mod)是不同的工具。
+
+## hacbrewpacklz
+
+- 用途: 压缩已安装的 Switch 游戏或游戏文件,使用 LZ4 减少存储占用。
+- 仓库: https://gitlab.com/ismaellozanoperezserrano/hacbrewpacklz
+- 版本: v1.5.7 — https://gitlab.com/ismaellozanoperezserrano/hacbrewpacklz/-/releases/v1.5.7
+- 文件: hacBrewPackLZ.nro
+- 下载: https://gitlab.com/ismaellozanoperezserrano/hacbrewpacklz/-/releases/v1.5.7/downloads/hacBrewPackLZ.nro
+- sha256: bab445ab6d82e36ca4da5f512876d795bcb0fbf34728ff1b528ca9f2492bc01f
+- 安装: 单文件 → switch/hacBrewPackLZ.nro
+- 备注: 官方 Switch 版本;未实机验证。压缩游戏及后续更新前请参阅上游说明并备份原始游戏文件。
 

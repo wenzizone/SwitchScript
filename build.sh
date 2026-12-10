@@ -34,6 +34,15 @@ urlencode() { jq -rn --arg s "$1" '$s|@uri'; }
 # - 仓库被转移/改名(重定向到另一个 owner/repo,或另一台服务器)时直接报错,防止悄悄换成别人的二进制。
 resolve_tag() {
   local repo=$1 tag=$2 host=${3:-github.com} url code redirect got
+  if [[ $host == gitlab.com ]]; then
+    local api_tag
+    if [[ $tag == latest ]]; then api_tag=permalink/latest; else api_tag=$(urlencode "$tag"); fi
+    local data
+    data=$(curl -fsS --retry 3 --connect-timeout 15 "https://$host/api/v4/projects/$(urlencode "$repo")/releases/$api_tag") || die "$repo: GitLab release 查询失败"
+    [[ $(jq -r '._links.self' <<<"$data") == "https://$host/$repo/-/releases/"* ]] || die "$repo: GitLab release 仓库不匹配"
+    jq -er '.tag_name | @uri' <<<"$data" || die "$repo: GitLab release 缺少 tag"
+    return
+  fi
   if [[ $tag == latest ]]; then
     url="https://$host/$repo/releases/latest"
   else
@@ -70,6 +79,9 @@ list_assets() {
       out=$(curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 \
         "https://github.com/$repo/releases/expanded_assets/$tag_enc" \
         | grep -oE 'href="/[^"]+/releases/download/[^"]+"' | sed -E 's/^href="//; s/"$//') || true
+    elif [[ $host == gitlab.com ]]; then
+      out=$(curl -fsS --retry 3 --connect-timeout 15 "https://$host/api/v4/projects/$(urlencode "$repo")/releases/$tag_enc" |
+        jq -r --arg prefix "https://$host/$repo/-/releases/$tag_enc/downloads/" '.assets.links[]?.direct_asset_url | select(startswith($prefix)) | ltrimstr("https://gitlab.com")') || true
     else
       # Forgejo/Gitea 没有 expanded_assets 页面,用它的 API 取该 tag 的资产下载地址
       out=$(curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 \
@@ -278,9 +290,9 @@ if [[ $cmd == sources ]]; then
           "- 仓库: https://\($h)/\($c.repo)",
           (if $tag == "latest"
              then "- 版本: latest(尚未解析)"
-             else "- 版本: \($tag) — https://\($h)/\($c.repo)/releases/tag/\($tag|@uri)" end),
+             else "- 版本: \($tag) — https://\($h)/\($c.repo)/" + (if $h == "gitlab.com" then "-/releases/" else "releases/tag/" end) + ($tag|@uri) end),
           (if $k.asset
-             then "- 文件: \($k.asset)\n- 下载: https://\($h)/\($c.repo)/releases/download/\($tag|@uri)/\($k.asset|@uri)\n- sha256: \($k.sha256)"
+             then "- 文件: \($k.asset)\n- 下载: https://\($h)/\($c.repo)/" + (if $h == "gitlab.com" then "-/releases/\($tag|@uri)/downloads/" else "releases/download/\($tag|@uri)/" end) + "\($k.asset|@uri)\n- sha256: \($k.sha256)"
              else "- 文件匹配规则: \($c.asset)" end),
           (if ($c.type // "zip") == "file"
              then "- 安装: 单文件 → \($c.dest)"

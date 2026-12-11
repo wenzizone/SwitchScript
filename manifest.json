@@ -373,6 +373,7 @@
     },
     {
       "id": "nextendo",
+      "enabled": false,
       "repo": "NextendoNetwork/Prelude-Nextendo",
       "host": "git.nextendo.network",
       "tag": "v5.0.2",

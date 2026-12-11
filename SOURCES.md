@@ -2,7 +2,7 @@
 
 > 由 `./build.sh sources` 根据 manifest.json 与 manifest.lock.json 生成,请勿手改。
 
-共 44 个组件,来自 42 个不同的仓库:启用 44 个,禁用 0 个。
+共 44 个组件,来自 42 个不同的仓库:启用 43 个,禁用 1 个。
 sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之对照。非 GitHub 来源会在仓库行里标出服务器。
 
 ## atmosphere
@@ -371,7 +371,7 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - 解压后处理: {"rm":"atmosphere/contents/0100000000000F12/flags/boot2.flag"}
 - 备注: zip 带 atmosphere/exefs_patches/nvnflinger_cmu(28 个补丁),正是参考包里那 27 个补丁的来源(参考包只有补丁、没有本体)。Ultrahand 里已预登记 Fizeau.ovl 为"色彩调节"。其 README 写明只支持最新版大气层,与 AMS 1.12.2 的兼容性未核实。有用户反馈旧版本在熄屏或重启后需重新打开 overlay 才生效(搜索结果标题,未核实是否仍存在)。 2026-11-15 上游重传了同名 zip:内容套了一层 Fizeau-2.8.3-5bf3f0d/(用 strip 去掉),并多 1 个 nvnflinger_cmu 补丁;程序文件逐字节不变。升级 tag 时 strip 目录名要一起改。
 
-## nextendo
+## nextendo(已禁用)
 
 - 用途: Nextendo(Prelude):让主机连接第三方私服(Nextendo 网络)而不是任天堂官方服务器。在应用里切换 Nextendo 模式 / Nintendo 模式;切到 Nextendo 模式时它才会改动 SD 卡(hosts、系统补丁、DNS 系统模块等),切回 Nintendo 模式会撤销。
 - 仓库: https://git.nextendo.network/NextendoNetwork/Prelude-Nextendo

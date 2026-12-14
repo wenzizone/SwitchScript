@@ -2,7 +2,7 @@
 
 > 由 `./build.sh sources` 根据 manifest.json 与 manifest.lock.json 生成,请勿手改。
 
-共 44 个组件,来自 42 个不同的仓库:启用 43 个,禁用 1 个。
+共 45 个组件,来自 43 个不同的仓库:启用 44 个,禁用 1 个。
 sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之对照。非 GitHub 来源会在仓库行里标出服务器。
 
 ## atmosphere
@@ -260,6 +260,7 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 ## ldn-mitm
 
+- 整合包版本: ldn-mitm
 - 用途: 让本地联机游戏改走局域网/网络联机(通常配合 switch-lan-play 使用)。含系统模块、配置 overlay 和配置应用。
 - 仓库: https://github.com/DefenderOfHyrule/ldn_mitm
 - 版本: v1.22.3 — https://github.com/DefenderOfHyrule/ldn_mitm/releases/tag/v1.22.3
@@ -269,6 +270,19 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"rm":"atmosphere/contents/4200000000000010/flags/boot2.flag"}
 - 备注: 选 DefenderOfHyrule 分支而非原版 spacemeowx2:其 README 版本表写明 ldn_mitm 1.22.2 对应 Atmosphere 1.12.2(与本包一致),原版最新 1.25.1 只对应 AMS 1.11.1。升级大气层时需同步核对版本表。
+
+## roomcircuit
+
+- 整合包版本: roomcircuit
+- 用途: 让支持本地无线联机的 Switch 游戏通过 RoomCircuit 联机。
+- 仓库: https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost
+- 版本: v0.9.20 — https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost/releases/tag/v0.9.20
+- 文件: switch-online-integration.zip
+- 下载: https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost/releases/download/v0.9.20/switch-online-integration.zip
+- sha256: 2ab363d80500f39dab159f3d8844368e198b053ef72de201325d4f86a2d7ef09
+- 安装: 解压到 SD 卡根目录
+- 解压后处理: {"rm":"atmosphere/contents/4200000000000010/flags/boot2.flag"}
+- 备注: 官方集成包。与 ldn_mitm 使用同一个系统模块目录，分别打包；默认手动启用。
 
 ## sysdvr
 

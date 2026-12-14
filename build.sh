@@ -14,7 +14,6 @@ cd "$(dirname "$0")"
 MANIFEST=manifest.json
 LOCK=manifest.lock.json
 CACHE=cache
-STAGE=build/sd
 DIST=dist
 # 并发下载数(环境变量 JOBS 可改)。GitHub 对短时间大量请求会限流,别设太大。
 JOBS=${JOBS:-4}
@@ -286,6 +285,7 @@ if [[ $cmd == sources ]]; then
         | ($c.host // "github.com") as $h
         | "## \($c.id)" + (if $c.enabled == false then "(已禁用)" else "" end),
           "",
+          (if $c.variant then "- 整合包版本: \($c.variant)" else empty end),
           (if $c.purpose then "- 用途: \($c.purpose)" else empty end),
           "- 仓库: https://\($h)/\($c.repo)",
           (if $tag == "latest"
@@ -306,7 +306,7 @@ if [[ $cmd == sources ]]; then
 fi
 
 if [[ $cmd == build ]]; then
-  rm -rf build; mkdir -p "$STAGE" "$DIST" "$CACHE"
+  rm -rf build; mkdir -p build/packages "$DIST" "$CACHE"
 fi
 
 [[ $JOBS =~ ^[1-9][0-9]*$ ]] || die "JOBS 必须是正整数:$JOBS"
@@ -329,7 +329,7 @@ while IFS= read -r -u 3 c; do
 done 3< <(jq -c '.components[]' "$MANIFEST")
 wait
 
-# 阶段 2:按清单顺序串行处理。安装顺序决定同名文件谁覆盖谁,lock 文件也只能串行写。
+# 阶段 2:按清单顺序回放结果、校验下载并更新锁文件。
 fail=0
 while IFS= read -r -u 3 c; do
   id=$(jq -r .id <<<"$c"); repo=$(jq -r .repo <<<"$c")
@@ -347,7 +347,7 @@ while IFS= read -r -u 3 c; do
   if [[ $cmd == check ]]; then
     printf '  %-22s %-14s %s\n' "$id" "$tag_dec" "$name"; continue
   fi
-  (( fail == 0 )) || continue   # 已有组件失败:不再安装,只把剩下的结果报完
+  (( fail == 0 )) || continue   # 已有组件失败:只把剩下的结果报完
 
   sha=$(sha256 "$file")
   locked=$(lock_get "$id" sha256)
@@ -355,8 +355,6 @@ while IFS= read -r -u 3 c; do
     (( update_lock )) || die "$id: 同 tag 同文件名的 sha256 变了(资产被替换?)\n  lock: $locked\n  now : $sha\n确认无误后加 --update-lock"
   fi
   lock_set "$id" "$repo" "$tag_dec" "$name" "$sha"
-  log "安装 $id ($tag_dec)"
-  install_component "$c" "$file"
 done 3< <(jq -c '.components[]' "$MANIFEST")
 
 if [[ $cmd == check ]]; then
@@ -365,22 +363,48 @@ if [[ $cmd == check ]]; then
 fi
 (( fail == 0 )) || die "$fail 个组件解析/下载失败(见上),未生成 zip"
 
-log "叠加 overlay/"
-cp -R overlay/. "$STAGE/"
+# 两版共用已校验的下载，各自按清单顺序安装到独立目录。
+while IFS= read -r variant; do
+  STAGE="build/$variant"
+  mkdir -p "$STAGE"
+  while IFS= read -r c; do
+    id=$(jq -r .id <<<"$c")
+    IFS='|' read -r _ tag_enc _ file < "$WORK/$id.res"
+    log "安装 $id ($(urldecode "$tag_enc")) → $variant"
+    install_component "$c" "$file"
+  done < <(jq -c --arg variant "$variant" '.components[] | select(.enabled != false and (.variant == null or .variant == $variant))' "$MANIFEST")
 
-find "$STAGE" -name .DS_Store -delete
-# 大气层版本取实际解析到的 tag(manifest 里写 latest 时也准确)
-ams_ver=$(lock_get atmosphere tag); [[ -n $ams_ver ]] || die "manifest 里没有 id=atmosphere 的组件"
-# target_firmware 是可选标签:不写则不出现;写了才进 zip 名和 build-info.json
-fw=$(jq -r '.target_firmware // empty' "$MANIFEST")
-mkdir -p "$STAGE/config/mypack"
-jq --arg date "$(date -u +%FT%TZ)" --arg ams "$ams_ver" --arg fw "$fw" \
-  '{pack:.name, ams:$ams, built_at:$date} + (if $fw != "" then {firmware:$fw} else {} end)' "$MANIFEST" \
-  > "$STAGE/config/mypack/build-info.json"
+  log "叠加 overlay/ → $variant"
+  cp -R overlay/. "$STAGE/"
+  find "$STAGE" -name .DS_Store -delete
 
-verify_stage
+  # 联机模块目录是共用的，检查选中版的应用和 overlay，并排除另一版独有的文件。
+  while IFS= read -r path; do
+    [[ -s "$STAGE/$path" ]] || die "$variant: 缺少 $path"
+  done < <(jq -r --arg variant "$variant" '.components[] | select(.variant == $variant) | .required_files[]?' "$MANIFEST")
+  while IFS= read -r path; do
+    [[ ! -e "$STAGE/$path" ]] || die "$variant: 混入另一版的文件 $path"
+  done < <(jq -r --arg variant "$variant" '
+    [.components[] | select(.variant == $variant) | .required_files[]?] as $required
+    | [.components[] | select(.variant != null and .variant != $variant) | .required_files[]?]
+    | . - $required | .[]
+  ' "$MANIFEST")
 
-out="$DIST/$(jq -r .name "$MANIFEST")-$ams_ver${fw:+-fw$fw}.zip"
-rm -f "$out"
-( cd "$STAGE" && zip -qr -X "../../$out" . )
-log "完成:$out ($(du -h "$out" | awk '{print $1}'),$(unzip -Z1 "$out" | grep -vc '/$') 个文件)"
+  ams_ver=$(lock_get atmosphere tag); [[ -n $ams_ver ]] || die "manifest 里没有 id=atmosphere 的组件"
+  fw=$(jq -r '.target_firmware // empty' "$MANIFEST")
+  mkdir -p "$STAGE/config/mypack"
+  jq --arg date "$(date -u +%FT%TZ)" --arg ams "$ams_ver" --arg fw "$fw" --arg variant "$variant" \
+    '{pack:.name, ams:$ams, built_at:$date, variant:$variant} + (if $fw != "" then {firmware:$fw} else {} end)' "$MANIFEST" \
+    > "$STAGE/config/mypack/build-info.json"
+
+  verify_stage
+  name="$(jq -r .name "$MANIFEST")-$ams_ver${fw:+-fw$fw}-$variant.zip"
+  ( cd "$STAGE" && zip -qr -X "../../build/packages/$name" . )
+done < <(jq -r '[.components[] | select(.enabled != false) | .variant // empty] | unique[]' "$MANIFEST")
+
+# 两版全部校验通过后才把产物移入 dist。
+for archive in build/packages/*.zip; do
+  out="$DIST/${archive##*/}"
+  mv "$archive" "$out"
+  log "完成:$out ($(du -h "$out" | awk '{print $1}'),$(unzip -Z1 "$out" | grep -vc '/$') 个文件)"
+done

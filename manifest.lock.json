@@ -262,5 +262,11 @@
     "tag": "v1.5.7",
     "asset": "hacBrewPackLZ.nro",
     "sha256": "bab445ab6d82e36ca4da5f512876d795bcb0fbf34728ff1b528ca9f2492bc01f"
+  },
+  "roomcircuit": {
+    "repo": "SEc-123/Roomcircuit_lanywhere-selfhost",
+    "tag": "v0.9.20",
+    "asset": "switch-online-integration.zip",
+    "sha256": "2ab363d80500f39dab159f3d8844368e198b053ef72de201325d4f86a2d7ef09"
   }
 }

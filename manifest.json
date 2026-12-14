@@ -269,6 +269,32 @@
         {
           "rm": "atmosphere/contents/4200000000000010/flags/boot2.flag"
         }
+      ],
+      "variant": "ldn-mitm",
+      "required_files": [
+        "atmosphere/contents/4200000000000010/exefs.nsp",
+        "switch/.overlays/ldnmitm_config.ovl",
+        "switch/ldnmitm_config/ldnmitm_config.nro"
+      ]
+    },
+    {
+      "id": "roomcircuit",
+      "repo": "SEc-123/Roomcircuit_lanywhere-selfhost",
+      "tag": "v0.9.20",
+      "asset": "^switch-online-integration\\.zip$",
+      "type": "zip",
+      "variant": "roomcircuit",
+      "purpose": "让支持本地无线联机的 Switch 游戏通过 RoomCircuit 联机。",
+      "note": "官方集成包。与 ldn_mitm 使用同一个系统模块目录，分别打包；默认手动启用。",
+      "required_files": [
+        "atmosphere/contents/4200000000000010/exefs.nsp",
+        "switch/.overlays/RoomCircuit.ovl",
+        "switch/RoomCircuit/RoomCircuit.nro"
+      ],
+      "post": [
+        {
+          "rm": "atmosphere/contents/4200000000000010/flags/boot2.flag"
+        }
       ]
     },
     {

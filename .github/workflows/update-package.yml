@@ -1,8 +1,8 @@
 name: Check upstream updates
 on:
   schedule:
-    # Monday 09:00 Asia/Shanghai (UTC+8)
-    - cron: '0 1 * * 1'
+    # Monday 23:00 UTC (Tuesday 07:00 Asia/Shanghai)
+    - cron: '0 23 * * 1'
   workflow_dispatch:
 permissions:
   contents: write

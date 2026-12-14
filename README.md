@@ -6,6 +6,13 @@ Switch 大气层个人整合包构建脚本。按照 `manifest.json` 从各组�
 
 在 [Releases](https://github.com/wenzizone/SwitchScript/releases) 下载最新的 `ams-pack-*.zip`，或按下方步骤自行构建。自动检查只有在发现上游更新并构建成功后才会发布，因此刚启用时可能还没有 Release。
 
+每次构建会生成两份 ZIP，下载其中一份即可。两个版本共用其他组件，只在联机功能上有区别。
+
+- `ams-pack-…-ldn-mitm.zip` 包含 ldn_mitm。
+- `ams-pack-…-roomcircuit.zip` 包含官方 RoomCircuit 集成包。
+
+两个版本使用同一个系统模块目录。切换版本时，先备份 SD 卡，并清理旧版的联机模块、应用和浮窗，再解压新版，避免直接覆盖后留下旧文件。
+
 整合包不包含 Switch 系统固件、`boot.dat` 或 `warmboot_mariko/wb_16.bin`。`boot.ini` 仍然保留；特定芯片和启动方式可能需要自行准备额外文件。请先备份 SD 卡，并确认固件、硬件和启动方式兼容；构建校验通过不代表已经实机验证。
 
 ## 用法
@@ -53,7 +60,7 @@ JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时�
 ## 和原包的差异(有意为之)
 
 - **不带 ips 文件补丁**(es/nim/nfim/fs/loader),由 sys-patch 运行时补丁取代。
-- **不带固件**:本项目不处理固件。`manifest.json` 里可以选填 `"target_firmware": "23.0.1"`,仅作标注:写了才会让 zip 变成 `ams-pack-1.12.2-fw23.0.1.zip` 并写进 `build-info.json`;不写就都不出现。
+- **不带固件**:本项目不处理固件。`manifest.json` 里可以选填 `"target_firmware": "23.0.1"`,仅作标注:写了才会让 zip 变成 `ams-pack-1.12.2-fw23.0.1-ldn-mitm.zip（另一版后缀为 roomcircuit）` 并写进 `build-info.json`;不写就都不出现。
 - **不带** `fuse.ini`(机器专属)、各类日志/崩溃转储、DBI 游戏清单、Awoo 配置(含 gAuthKey)、sys-clk 里的个人超频项。
 - **hekate/Nyx 用简体中文版**(`easyworld/hekate` 的 `_sc` 包,SwitchScript 同源)。与官方 v6.5.5 相比只有 `bootloader/sys/nyx.bin` 不同(带中文字库),其余文件逐字节相同。第三方构建、未审计;升级 hekate 时 tag 要与官方同号。
 - **Sphaira 接管相册入口**:sphaira 组件的 `post` 先把官方 `hbmenu.nro` 备份为 `switch/hbmenu.nro`,再把 `sphaira.nro` 复制成根目录 `hbmenu.nro`(等同 Sphaira 自带的 “Replace hbmenu on exit”,备份位置一致)。想用回官方 hbmenu:删掉这两条 `post`;已装到 SD 卡上的话,在 Sphaira 里关掉该开关即可还原。这也绕开了 DBI 翻译在 hbmenu 下不稳定生效的问题。
@@ -88,9 +95,9 @@ JOBS=8 ./build.sh build       # 并发下载数,默认 4。GitHub 会对短时�
 
 ## 系统模块开机自启
 
-默认只有 3 个模块开机自启:`nx-ovlloader`(没有它浮窗菜单呼不出来)、`sys-patch`、`sys-clk`。其余 7 个(SaltyNX、SysDVR、ldn_mitm、emuiibo、MissionControl、Fizeau、sys-con)默认**不自启**,需要时在浮窗里的 ovl-sysmodules 中手动打开。
+默认只有 3 个模块开机自启:`nx-ovlloader`(没有它浮窗菜单呼不出来)、`sys-patch`、`sys-clk`。其余 7 个(SaltyNX、SysDVR、ldn_mitm 或 RoomCircuit、emuiibo、MissionControl、Fizeau、sys-con)默认**不自启**,需要时在浮窗里的 ovl-sysmodules 中手动打开。
 
-做法:这 7 个组件的 `post` 里各有一条 `rm`,删掉它们自带的 `flags/boot2.flag`。想让某个模块恢复自启,删掉对应那条 `rm` 并把它的 TID 加进 `manifest.json` 的 `boot2_flags`。
+做法:这些组件的 `post` 里各有一条 `rm`,删掉它们自带的 `flags/boot2.flag`。想让某个模块恢复自启,删掉对应那条 `rm` 并把它的 TID 加进 `manifest.json` 的 `boot2_flags`。
 
 `manifest.json` 的 `boot2_flags` 是自启集合的"白名单":打包前校验会要求暂存区里的 `boot2.flag` 恰好等于它,多或少都不出包。`requires_reboot` 为 true 的模块(SaltyNX、emuiibo、Fizeau、MissionControl、ldn_mitm)开关后要重启才完全生效。
 
@@ -106,7 +113,7 @@ CFW 内点"重启"会运行 `atmosphere/reboot_payload.bin`。本包已把它设
 
 ## GitHub Actions 自动更新
 
-工作流 `Check upstream updates` 每周一北京时间 09:00 检查各启用组件的上游正式版，也可在 Actions 页面手动运行。有更新时，它会调用独立的 `Build Switch package` 工作流，构建、验证、更新锁文件并生成来源清单，然后推送版本变更并发布 Release，正文列出各组件的旧版本和新版本。没有更新时不会自动构建；需要随时打包时，可在 Actions 页面选择 `Build Switch package` 并点击 Run workflow，使用当前清单构建并发布。自动发布只保留最新 10 个 `package-` 开头的 Release，不删除其他 Release。
+工作流 `Check upstream updates` 每周一 UTC 23:00（北京时间周二 07:00） 检查各启用组件的上游正式版，也可在 Actions 页面手动运行。有更新时，它会调用独立的 `Build Switch package` 工作流，构建、验证、更新锁文件并生成来源清单，然后推送版本变更并发布 Release，正文列出各组件的旧版本和新版本。没有更新时不会自动构建；需要随时打包时，可在 Actions 页面选择 `Build Switch package` 并点击 Run workflow，使用当前清单构建并在同一个 Release 中发布两份 ZIP。自动发布只保留最新 10 个 `package-` 开头的 Release，不删除其他 Release。
 
 图标 BMP 文件保存在仓库中，无需额外的素材密钥。构建仅验证结构与文件完整性，不代表新版组件已通过实机或固件兼容性测试；特别是 Atmosphère 与 ldn_mitm 等组件的版本关系，仍需人工核对。
 

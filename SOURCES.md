@@ -9,10 +9,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 大气层本体(CFW 核心):让主机能运行自制软件、使用金手指等。zip 里还带 hbmenu(自制软件菜单)、daybreak(固件升级工具)、haze(USB 传文件)、reboot_to_payload。
 - 仓库: https://github.com/Atmosphere-NX/Atmosphere
-- 版本: 1.12.2 — https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.2
-- 文件: atmosphere-1.12.2-master-4e3f37038+hbl-2.4.5+hbmenu-3.6.1.zip
-- 下载: https://github.com/Atmosphere-NX/Atmosphere/releases/download/1.12.2/atmosphere-1.12.2-master-4e3f37038%2Bhbl-2.4.5%2Bhbmenu-3.6.1.zip
-- sha256: 57d0019ff430af4b712899ff58fd341da8d9ed38159c51ade8e29fd42ecb2dda
+- 版本: 1.12.3 — https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.3
+- 文件: atmosphere-1.12.3-master-5a18bc2f0+hbl-2.4.5+hbmenu-3.6.1.zip
+- 下载: https://github.com/Atmosphere-NX/Atmosphere/releases/download/1.12.3/atmosphere-1.12.3-master-5a18bc2f0%2Bhbl-2.4.5%2Bhbmenu-3.6.1.zip
+- sha256: 1620efbe44ac8a5544457fbfdf77f4aedb15fc24f11b8893ad0c16dc5ad52146
 - 安装: 解压到 SD 卡根目录
 - 备注: CFW 核心;zip 自带 hbl、hbmenu、daybreak、haze、reboot_to_payload
 
@@ -20,10 +20,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 大气层自带的直接启动器(payload)。hekate 出问题时的备用入口:在 hekate 的 Payloads 菜单里启动它,不经 hekate 直接进 CFW(SysNAND)。
 - 仓库: https://github.com/Atmosphere-NX/Atmosphere
-- 版本: 1.12.2 — https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.2
+- 版本: 1.12.3 — https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.3
 - 文件: fusee.bin
-- 下载: https://github.com/Atmosphere-NX/Atmosphere/releases/download/1.12.2/fusee.bin
-- sha256: e8b8d926d5b9d68719a60c2ed40de7c0d9564417b366bdabe9975c2af9956d65
+- 下载: https://github.com/Atmosphere-NX/Atmosphere/releases/download/1.12.3/fusee.bin
+- sha256: db98505aa13e53f84db5e32f1c5be6fe14172ac2604f2a88102da685cf565f7a
 - 安装: 单文件 → bootloader/payloads/fusee.bin
 - 备注: 版本必须和 atmosphere 组件的 tag 保持一致,升级大气层时两处一起改。
 
@@ -31,10 +31,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 引导器和启动菜单(简体中文版 Nyx 图形界面):选择 CFW(SysNAND)/CFW(EmuNAND)/原版系统,也能备份与还原 NAND、创建 EmuNAND、把 SD 卡变成 U 盘。根目录的 payload.bin 就是它,改装芯片开机时读的也是它。
 - 仓库: https://github.com/easyworld/hekate
-- 版本: v6.5.5 — https://github.com/easyworld/hekate/releases/tag/v6.5.5
-- 文件: hekate_ctcaer_6.5.5_Nyx_1.9.5_sc.zip
-- 下载: https://github.com/easyworld/hekate/releases/download/v6.5.5/hekate_ctcaer_6.5.5_Nyx_1.9.5_sc.zip
-- sha256: 2d063a75d002422630e0c94a7a625fe188cff22bfcc76ad6be1ed79b7651463d
+- 版本: v6.5.6 — https://github.com/easyworld/hekate/releases/tag/v6.5.6
+- 文件: hekate_ctcaer_6.5.6_Nyx_1.9.5_sc.zip
+- 下载: https://github.com/easyworld/hekate/releases/download/v6.5.6/hekate_ctcaer_6.5.6_Nyx_1.9.5_sc.zip
+- sha256: 646a48122844d1aa08c1bf03f71499f9a687ac4449a04134c3e14b770333ab4e
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"move":"hekate_ctcaer_*.bin","to":"payload.bin"} ; {"copy":"payload.bin","to":"atmosphere/reboot_payload.bin"}
 - 备注: 简体中文版 hekate/Nyx(easyworld 的分支,和 SwitchScript 同源)。对比官方 v6.5.5:payload、res.pak、emummc.kipm 逐字节相同,只有 bootloader/sys/nyx.bin 不同(带中文字库,约 1.4MB)。第三方构建,未审计;升级时 tag 与官方保持同号。zip 里的 hekate_ctcaer_x.bin 要改名为根目录 payload.bin,并复制成 atmosphere/reboot_payload.bin 使 CFW 内重启回到 hekate。
@@ -203,10 +203,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 自制软件菜单,作为 switch/sphaira/ 下的一个应用启动,不替换自带的 hbmenu。
 - 仓库: https://github.com/NaGaa95/sphaira
-- 版本: 1.1.2 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.2
+- 版本: 1.1.3 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.3
 - 文件: sphaira.zip
-- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.2/sphaira.zip
-- sha256: 6f51373b3b7e34691626e1a2eb4a74f3e2596d83ac8c34ed0fbf293d3a7971e1
+- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.3/sphaira.zip
+- sha256: 98569f4d3a56e88d07c73098d5f06304809583f9a261574da3ecf4e49871f41f
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"copy":"hbmenu.nro","to":"switch/hbmenu.nro"} ; {"copy":"switch/sphaira/sphaira.nro","to":"hbmenu.nro"}
 - 备注: 原仓库 ITotalJustice/sphaira 已被其所有者转移到 NaGaa95/sphaira(ITotalJustice 账号仍存在,README 与 wiki 仍指向旧地址,提交历史完整、仍在活跃更新)。是否为原作者自愿交接未能证实,可到 README 里 GBAtemp 帖或 Discord 核实;二进制未审计。 并让 Sphaira 接管相册入口:先把大气层自带的官方 hbmenu.nro 备份为 switch/hbmenu.nro,再把 sphaira.nro 复制成根目录 hbmenu.nro(效果等同 Sphaira 自带的“Replace hbmenu on exit”开关,备份位置也一致,所以关掉该开关时能还原)。此组件必须排在 atmosphere 之后。想改回官方 hbmenu,删掉这两条 post 即可。
@@ -215,10 +215,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 让第三方蓝牙手柄(如 Xbox、PlayStation 系列等)能通过蓝牙连接到 Switch,具体支持的型号以项目说明为准。系统模块 + 蓝牙/HID 补丁。
 - 仓库: https://github.com/ndeadly/MissionControl
-- 版本: v0.16.1 — https://github.com/ndeadly/MissionControl/releases/tag/v0.16.1
-- 文件: MissionControl-0.16.1-master-47e5d82e.zip
-- 下载: https://github.com/ndeadly/MissionControl/releases/download/v0.16.1/MissionControl-0.16.1-master-47e5d82e.zip
-- sha256: d62f955f3c4545167b24ea7b6f446a06cd7cd03d5470bf279acf41e7d6ec8379
+- 版本: v0.16.2 — https://github.com/ndeadly/MissionControl/releases/tag/v0.16.2
+- 文件: MissionControl-0.16.2-master-ae377e66.zip
+- 下载: https://github.com/ndeadly/MissionControl/releases/download/v0.16.2/MissionControl-0.16.2-master-ae377e66.zip
+- sha256: b36fe8478bd498a69915ed293f5f3a008b6ee3397e1f365867e6153a8e8d41a9
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"rm":"atmosphere/contents/010000000000bd00/flags/boot2.flag"}
 - 备注: zip 里带 atmosphere/exefs_patches 下的 bluetooth_patches、btm_patches、hid_patches,正是参考包里那三个补丁目录的来源(参考包只有补丁、没有系统模块本体 010000000000bd00)。需实机验证与固件 23.0.1 的兼容性。
@@ -262,10 +262,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 让本地联机游戏改走局域网/网络联机(通常配合 switch-lan-play 使用)。含系统模块、配置 overlay 和配置应用。
 - 仓库: https://github.com/DefenderOfHyrule/ldn_mitm
-- 版本: v1.22.2 — https://github.com/DefenderOfHyrule/ldn_mitm/releases/tag/v1.22.2
+- 版本: v1.22.3 — https://github.com/DefenderOfHyrule/ldn_mitm/releases/tag/v1.22.3
 - 文件: ldn_mitm.zip
-- 下载: https://github.com/DefenderOfHyrule/ldn_mitm/releases/download/v1.22.2/ldn_mitm.zip
-- sha256: a216feecab5182bf4ecd6f575dc82c8fb780231da3a3c0b48b6063e4a2e5d45e
+- 下载: https://github.com/DefenderOfHyrule/ldn_mitm/releases/download/v1.22.3/ldn_mitm.zip
+- sha256: 620b183577f718092fe25feb68b81acd0d6bcc0a2e90c5ea3bdc64cf65806f68
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"rm":"atmosphere/contents/4200000000000010/flags/boot2.flag"}
 - 备注: 选 DefenderOfHyrule 分支而非原版 spacemeowx2:其 README 版本表写明 ldn_mitm 1.22.2 对应 Atmosphere 1.12.2(与本包一致),原版最新 1.25.1 只对应 AMS 1.11.1。升级大气层时需同步核对版本表。

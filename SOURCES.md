@@ -142,7 +142,7 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - 版本: 921 — https://github.com/rashevskyv/DBIPatcher/releases/tag/921
 - 文件: DBI.nro
 - 下载: https://github.com/rashevskyv/DBIPatcher/releases/download/921/DBI.nro
-- sha256: 816db30d9ccc88e3a1cdc6e294ae71ba92b101628437ecddc94d9168fb1aa319
+- sha256: 4c53bfb61b32f129abd5e1d1ac9c5e72533feef41017b8113c93286bd59b8932
 - 安装: 单文件 → switch/DBI/DBI.nro
 - 备注: 翻译文件只兼容同一个发布版里的 DBI.nro,所以 DBI.nro 也取自 DBIPatcher,不再用 rashevskyv/dbi。升级时 dbi 与 dbi-translation-zhcn 的 tag 必须同时改。
 

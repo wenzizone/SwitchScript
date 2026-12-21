@@ -1,8 +1,7 @@
 name: Check upstream updates
 on:
   schedule:
-    # Sunday 23:00 UTC (Monday 07:00 Asia/Shanghai)
-    - cron: '0 23 * * 0'
+    - cron: '47 12 * * 0' # UTC 周日 12:47 = 北京时间周日 20:47
   workflow_dispatch:
 permissions:
   contents: write

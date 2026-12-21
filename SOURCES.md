@@ -76,10 +76,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 系统模块,能把插件注入到游戏进程里。FPSLocker 依赖它。
 - 仓库: https://github.com/masagrator/SaltyNX
-- 版本: 2.1.4 — https://github.com/masagrator/SaltyNX/releases/tag/2.1.4
+- 版本: 2.1.5 — https://github.com/masagrator/SaltyNX/releases/tag/2.1.5
 - 文件: SaltyNX.zip
-- 下载: https://github.com/masagrator/SaltyNX/releases/download/2.1.4/SaltyNX.zip
-- sha256: b96072fc1266febce624db66dce00079106d22ebdcb9bd9876724a5a5edb22aa
+- 下载: https://github.com/masagrator/SaltyNX/releases/download/2.1.5/SaltyNX.zip
+- sha256: 6af47f3fab66c28187235eaa6f5b853a1bcbed4c8b7ca95b04547107cdb06104
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"rm":"atmosphere/contents/0000000000534C56/flags/boot2.flag"}
 - 备注: FPSLocker 的依赖
@@ -203,10 +203,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 自制软件菜单,作为 switch/sphaira/ 下的一个应用启动,不替换自带的 hbmenu。
 - 仓库: https://github.com/NaGaa95/sphaira
-- 版本: 1.1.3 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.3
+- 版本: 1.1.4 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.4
 - 文件: sphaira.zip
-- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.3/sphaira.zip
-- sha256: 98569f4d3a56e88d07c73098d5f06304809583f9a261574da3ecf4e49871f41f
+- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.4/sphaira.zip
+- sha256: 1f136a006a60877e5cbf08fe787548ca2c4c980e3cd77fda2b58526fb3c5b528
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"copy":"hbmenu.nro","to":"switch/hbmenu.nro"} ; {"copy":"switch/sphaira/sphaira.nro","to":"hbmenu.nro"}
 - 备注: 原仓库 ITotalJustice/sphaira 已被其所有者转移到 NaGaa95/sphaira(ITotalJustice 账号仍存在,README 与 wiki 仍指向旧地址,提交历史完整、仍在活跃更新)。是否为原作者自愿交接未能证实,可到 README 里 GBAtemp 帖或 Discord 核实;二进制未审计。 并让 Sphaira 接管相册入口:先把大气层自带的官方 hbmenu.nro 备份为 switch/hbmenu.nro,再把 sphaira.nro 复制成根目录 hbmenu.nro(效果等同 Sphaira 自带的“Replace hbmenu on exit”开关,备份位置也一致,所以关掉该开关时能还原)。此组件必须排在 atmosphere 之后。想改回官方 hbmenu,删掉这两条 post 即可。
@@ -276,10 +276,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - 整合包版本: roomcircuit
 - 用途: 让支持本地无线联机的 Switch 游戏通过 RoomCircuit 联机。
 - 仓库: https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost
-- 版本: v0.9.20 — https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost/releases/tag/v0.9.20
+- 版本: v0.9.24 — https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost/releases/tag/v0.9.24
 - 文件: switch-online-integration.zip
-- 下载: https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost/releases/download/v0.9.20/switch-online-integration.zip
-- sha256: 2ab363d80500f39dab159f3d8844368e198b053ef72de201325d4f86a2d7ef09
+- 下载: https://github.com/SEc-123/Roomcircuit_lanywhere-selfhost/releases/download/v0.9.24/switch-online-integration.zip
+- sha256: ebbb469524242e8b5c9e2347b7e71d2e1918ff7484d9c109bac61065a1064287
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"rm":"atmosphere/contents/4200000000000010/flags/boot2.flag"}
 - 备注: 官方集成包。与 ldn_mitm 使用同一个系统模块目录，分别打包；默认手动启用。
@@ -463,10 +463,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: Jellyfin 媒体库客户端:播放你自建的 Jellyfin 服务器上的影音。
 - 仓库: https://github.com/dragonflylee/switchfin
-- 版本: 1.0.0 — https://github.com/dragonflylee/switchfin/releases/tag/1.0.0
+- 版本: 1.0.1 — https://github.com/dragonflylee/switchfin/releases/tag/1.0.1
 - 文件: Switchfin.nro
-- 下载: https://github.com/dragonflylee/switchfin/releases/download/1.0.0/Switchfin.nro
-- sha256: c96ca5341d411213aed783ad0b93229298bca941539ed964d0b000a4475d1331
+- 下载: https://github.com/dragonflylee/switchfin/releases/download/1.0.1/Switchfin.nro
+- sha256: 80d59ed864092a9ebcb152dc770111bc6f598f2bb920d3cac81209a68ed9eb81
 - 安装: 单文件 → switch/Switchfin/Switchfin.nro
 
 ## quickntp

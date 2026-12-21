@@ -31,9 +31,9 @@
   },
   "saltynx": {
     "repo": "masagrator/SaltyNX",
-    "tag": "2.1.4",
+    "tag": "2.1.5",
     "asset": "SaltyNX.zip",
-    "sha256": "b96072fc1266febce624db66dce00079106d22ebdcb9bd9876724a5a5edb22aa"
+    "sha256": "6af47f3fab66c28187235eaa6f5b853a1bcbed4c8b7ca95b04547107cdb06104"
   },
   "fpslocker": {
     "repo": "masagrator/FPSLocker",
@@ -103,9 +103,9 @@
   },
   "sphaira": {
     "repo": "NaGaa95/sphaira",
-    "tag": "1.1.3",
+    "tag": "1.1.4",
     "asset": "sphaira.zip",
-    "sha256": "98569f4d3a56e88d07c73098d5f06304809583f9a261574da3ecf4e49871f41f"
+    "sha256": "1f136a006a60877e5cbf08fe787548ca2c4c980e3cd77fda2b58526fb3c5b528"
   },
   "missioncontrol": {
     "repo": "ndeadly/MissionControl",
@@ -223,9 +223,9 @@
   },
   "switchfin": {
     "repo": "dragonflylee/switchfin",
-    "tag": "1.0.0",
+    "tag": "1.0.1",
     "asset": "Switchfin.nro",
-    "sha256": "c96ca5341d411213aed783ad0b93229298bca941539ed964d0b000a4475d1331"
+    "sha256": "80d59ed864092a9ebcb152dc770111bc6f598f2bb920d3cac81209a68ed9eb81"
   },
   "quickntp": {
     "repo": "zdm65477730/QuickNTP",
@@ -265,8 +265,8 @@
   },
   "roomcircuit": {
     "repo": "SEc-123/Roomcircuit_lanywhere-selfhost",
-    "tag": "v0.9.20",
+    "tag": "v0.9.24",
     "asset": "switch-online-integration.zip",
-    "sha256": "2ab363d80500f39dab159f3d8844368e198b053ef72de201325d4f86a2d7ef09"
+    "sha256": "ebbb469524242e8b5c9e2347b7e71d2e1918ff7484d9c109bac61065a1064287"
   }
 }

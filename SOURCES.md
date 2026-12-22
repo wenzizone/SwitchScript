@@ -29,15 +29,15 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 ## hekate
 
-- 用途: 引导器和启动菜单(简体中文版 Nyx 图形界面):选择 CFW(SysNAND)/CFW(EmuNAND)/原版系统,也能备份与还原 NAND、创建 EmuNAND、把 SD 卡变成 U 盘。根目录的 payload.bin 就是它,改装芯片开机时读的也是它。
+- 用途: 引导器和启动菜单(简体中文版 Nyx 图形界面):选择 CFW(SysNAND)/CFW(EmuNAND)/原版系统,也能备份与还原 NAND、创建 EmuNAND、把 SD 卡变成 U 盘。根目录的 payload.bin 就是它,此机的改装芯片开机读取根目录 boot.dat，打包时由 payload.bin 复制生成。
 - 仓库: https://github.com/easyworld/hekate
 - 版本: v6.5.6 — https://github.com/easyworld/hekate/releases/tag/v6.5.6
 - 文件: hekate_ctcaer_6.5.6_Nyx_1.9.5_sc.zip
 - 下载: https://github.com/easyworld/hekate/releases/download/v6.5.6/hekate_ctcaer_6.5.6_Nyx_1.9.5_sc.zip
 - sha256: 646a48122844d1aa08c1bf03f71499f9a687ac4449a04134c3e14b770333ab4e
 - 安装: 解压到 SD 卡根目录
-- 解压后处理: {"move":"hekate_ctcaer_*.bin","to":"payload.bin"} ; {"copy":"payload.bin","to":"atmosphere/reboot_payload.bin"}
-- 备注: 简体中文版 hekate/Nyx(easyworld 的分支,和 SwitchScript 同源)。对比官方 v6.5.5:payload、res.pak、emummc.kipm 逐字节相同,只有 bootloader/sys/nyx.bin 不同(带中文字库,约 1.4MB)。第三方构建,未审计;升级时 tag 与官方保持同号。zip 里的 hekate_ctcaer_x.bin 要改名为根目录 payload.bin,并复制成 atmosphere/reboot_payload.bin 使 CFW 内重启回到 hekate。
+- 解压后处理: {"move":"hekate_ctcaer_*.bin","to":"payload.bin"} ; {"copy":"payload.bin","to":"atmosphere/reboot_payload.bin"} ; {"copy":"payload.bin","to":"boot.dat"}
+- 备注: 简体中文版 hekate/Nyx(easyworld 的分支,和 SwitchScript 同源)。对比官方 v6.5.5:payload、res.pak、emummc.kipm 逐字节相同,只有 bootloader/sys/nyx.bin 不同(带中文字库,约 1.4MB)。第三方构建,未审计;升级时 tag 与官方保持同号。zip 里的 hekate_ctcaer_x.bin 要改名为根目录 payload.bin,并复制成 atmosphere/reboot_payload.bin 使 CFW 内重启回到 hekate。根目录 boot.dat 也由 payload.bin 复制生成。
 
 ## ultrahand
 
@@ -142,7 +142,7 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - 版本: 921 — https://github.com/rashevskyv/DBIPatcher/releases/tag/921
 - 文件: DBI.nro
 - 下载: https://github.com/rashevskyv/DBIPatcher/releases/download/921/DBI.nro
-- sha256: 4c53bfb61b32f129abd5e1d1ac9c5e72533feef41017b8113c93286bd59b8932
+- sha256: c600be16cc4835129ed28d441e2cfc56a5dbdbe208f2117c4254dd07a041a3ae
 - 安装: 单文件 → switch/DBI/DBI.nro
 - 备注: 翻译文件只兼容同一个发布版里的 DBI.nro,所以 DBI.nro 也取自 DBIPatcher,不再用 rashevskyv/dbi。升级时 dbi 与 dbi-translation-zhcn 的 tag 必须同时改。
 
@@ -153,7 +153,7 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 - 版本: 921 — https://github.com/rashevskyv/DBIPatcher/releases/tag/921
 - 文件: translation_zhcn.bin
 - 下载: https://github.com/rashevskyv/DBIPatcher/releases/download/921/translation_zhcn.bin
-- sha256: c16c2096c0bc5561992387a9c40aa96d7a15a7adc4db2b90d95974905ac26c2b
+- sha256: 2a0710e696ae72cc0f8fce211bab038628a3a8d413c50a26288b5ad4983ff98e
 - 安装: 单文件 → switch/DBI/translation.bin
 - 备注: 只兼容同一发布版的 DBI.nro,tag 要与 dbi 组件保持一致。
 

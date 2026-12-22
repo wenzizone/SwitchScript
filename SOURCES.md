@@ -29,15 +29,15 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 ## hekate
 
-- 用途: 引导器和启动菜单(简体中文版 Nyx 图形界面):选择 CFW(SysNAND)/CFW(EmuNAND)/原版系统,也能备份与还原 NAND、创建 EmuNAND、把 SD 卡变成 U 盘。根目录的 payload.bin 就是它,此机的改装芯片开机读取根目录 boot.dat，打包时由 payload.bin 复制生成。
+- 用途: 引导器和启动菜单(简体中文版 Nyx 图形界面):选择 CFW(SysNAND)/CFW(EmuNAND)/原版系统,也能备份与还原 NAND、创建 EmuNAND、把 SD 卡变成 U 盘。根目录的 payload.bin 就是它,此机的改装芯片开机读取自行准备的 SX Gear boot.dat，再按 boot.ini 链式加载 payload.bin。
 - 仓库: https://github.com/easyworld/hekate
 - 版本: v6.5.6 — https://github.com/easyworld/hekate/releases/tag/v6.5.6
 - 文件: hekate_ctcaer_6.5.6_Nyx_1.9.5_sc.zip
 - 下载: https://github.com/easyworld/hekate/releases/download/v6.5.6/hekate_ctcaer_6.5.6_Nyx_1.9.5_sc.zip
 - sha256: 646a48122844d1aa08c1bf03f71499f9a687ac4449a04134c3e14b770333ab4e
 - 安装: 解压到 SD 卡根目录
-- 解压后处理: {"move":"hekate_ctcaer_*.bin","to":"payload.bin"} ; {"copy":"payload.bin","to":"atmosphere/reboot_payload.bin"} ; {"copy":"payload.bin","to":"boot.dat"}
-- 备注: 简体中文版 hekate/Nyx(easyworld 的分支,和 SwitchScript 同源)。对比官方 v6.5.5:payload、res.pak、emummc.kipm 逐字节相同,只有 bootloader/sys/nyx.bin 不同(带中文字库,约 1.4MB)。第三方构建,未审计;升级时 tag 与官方保持同号。zip 里的 hekate_ctcaer_x.bin 要改名为根目录 payload.bin,并复制成 atmosphere/reboot_payload.bin 使 CFW 内重启回到 hekate。根目录 boot.dat 也由 payload.bin 复制生成。
+- 解压后处理: {"move":"hekate_ctcaer_*.bin","to":"payload.bin"} ; {"copy":"payload.bin","to":"atmosphere/reboot_payload.bin"}
+- 备注: 简体中文版 hekate/Nyx(easyworld 的分支,和 SwitchScript 同源)。对比官方 v6.5.5:payload、res.pak、emummc.kipm 逐字节相同,只有 bootloader/sys/nyx.bin 不同(带中文字库,约 1.4MB)。第三方构建,未审计;升级时 tag 与官方保持同号。zip 里的 hekate_ctcaer_x.bin 要改名为根目录 payload.bin,并复制成 atmosphere/reboot_payload.bin 使 CFW 内重启回到 hekate。本地可自行将 SX Gear 格式的 boot.dat 放入 overlay。
 
 ## ultrahand
 

@@ -192,7 +192,7 @@
     {
       "id": "sphaira",
       "repo": "NaGaa95/sphaira",
-      "tag": "1.1.4",
+      "tag": "1.1.5",
       "asset": "^sphaira\\.zip$",
       "type": "zip",
       "purpose": "自制软件菜单,作为 switch/sphaira/ 下的一个应用启动,不替换自带的 hbmenu。",

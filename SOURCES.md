@@ -203,10 +203,10 @@ sha256 是首次下载时记录的值;GitHub 页面上若显示 digest,可与之
 
 - 用途: 自制软件菜单,作为 switch/sphaira/ 下的一个应用启动,不替换自带的 hbmenu。
 - 仓库: https://github.com/NaGaa95/sphaira
-- 版本: 1.1.4 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.4
+- 版本: 1.1.5 — https://github.com/NaGaa95/sphaira/releases/tag/1.1.5
 - 文件: sphaira.zip
-- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.4/sphaira.zip
-- sha256: 1f136a006a60877e5cbf08fe787548ca2c4c980e3cd77fda2b58526fb3c5b528
+- 下载: https://github.com/NaGaa95/sphaira/releases/download/1.1.5/sphaira.zip
+- sha256: 0d0ba4af8d279faf4719e17892692bb1a3e25ed85ab580638d05f0919d1af926
 - 安装: 解压到 SD 卡根目录
 - 解压后处理: {"copy":"hbmenu.nro","to":"switch/hbmenu.nro"} ; {"copy":"switch/sphaira/sphaira.nro","to":"hbmenu.nro"}
 - 备注: 原仓库 ITotalJustice/sphaira 已被其所有者转移到 NaGaa95/sphaira(ITotalJustice 账号仍存在,README 与 wiki 仍指向旧地址,提交历史完整、仍在活跃更新)。是否为原作者自愿交接未能证实,可到 README 里 GBAtemp 帖或 Discord 核实;二进制未审计。 并让 Sphaira 接管相册入口:先把大气层自带的官方 hbmenu.nro 备份为 switch/hbmenu.nro,再把 sphaira.nro 复制成根目录 hbmenu.nro(效果等同 Sphaira 自带的“Replace hbmenu on exit”开关,备份位置也一致,所以关掉该开关时能还原)。此组件必须排在 atmosphere 之后。想改回官方 hbmenu,删掉这两条 post 即可。

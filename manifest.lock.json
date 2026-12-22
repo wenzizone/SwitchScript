@@ -103,9 +103,9 @@
   },
   "sphaira": {
     "repo": "NaGaa95/sphaira",
-    "tag": "1.1.4",
+    "tag": "1.1.5",
     "asset": "sphaira.zip",
-    "sha256": "1f136a006a60877e5cbf08fe787548ca2c4c980e3cd77fda2b58526fb3c5b528"
+    "sha256": "0d0ba4af8d279faf4719e17892692bb1a3e25ed85ab580638d05f0919d1af926"
   },
   "missioncontrol": {
     "repo": "ndeadly/MissionControl",
